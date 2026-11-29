@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages = [
     "",
     "/about",
+    "/ai-training-data-rl-environments",
     "/portfolio",
     "/products",
     ...SHOWCASE.map((p) => `/products/${p.slug}`),
