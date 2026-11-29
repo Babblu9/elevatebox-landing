@@ -1,6 +1,7 @@
 // JSON-LD builders. Facts come from COMPANY only, so schema, llms.txt and the
 // pages never disagree. No ratings or counts until real ones exist.
 import { COMPANY, OG_IMG } from "@/lib/content";
+import { FOUNDER_BIO, LINKS, PROFILE } from "@/lib/profile";
 
 const url = (p = "") => `${COMPANY.site}${p}`;
 
@@ -8,9 +9,13 @@ const url = (p = "") => `${COMPANY.site}${p}`;
 export const FOUNDER = {
   "@type": "Person",
   "@id": url("/#founder"),
-  name: "Sai Charan L",
-  url: "https://www.linkedin.com/in/charann06",
-  sameAs: ["https://www.linkedin.com/in/charann06"],
+  name: FOUNDER_BIO.name,
+  jobTitle: "Founder & CEO",
+  url: LINKS.linkedinFounder,
+  image: url("/assets/founder.jpg"),
+  worksFor: { "@id": url("/#org") },
+  knowsAbout: ["AI agents", "AI voice calling", "Competitive programming", "Product management", "Software engineering"],
+  sameAs: [LINKS.linkedinFounder, LINKS.topmate],
 };
 
 export const ORG = {
@@ -41,14 +46,17 @@ export const ORG = {
     { "@type": "State", name: "Telangana" },
     { "@type": "Country", name: "India" },
   ],
-  foundingDate: "2022",
+  description: PROFILE.summary,
+  foundingDate: "2022-04",
+  foundingLocation: { "@type": "Place", name: "Hyderabad, Telangana, India" },
   identifier: { "@type": "PropertyValue", propertyID: "CIN", value: "U62099TS2024PTC191165" },
   founder: FOUNDER,
   sameAs: [
     "https://www.linkedin.com/company/elevatebox",
-    "https://www.instagram.com/elevate.box/",
+    LINKS.instagram,
+    LINKS.roopa,
   ],
-  knowsAbout: ["Mobile app development", "Android app development", "iOS app development", "Flutter", "React Native", "Web development", "MVP development", "AI voice agents", "Telugu AI calling"],
+  knowsAbout: ["Mobile app development", "Android app development", "iOS app development", "Flutter", "React Native", "Web development", "MVP development", "AI voice agents", "Telugu AI calling", "AI automation", "WhatsApp automation", "SaaS development", "RL environments", "AI training data"],
 };
 
 export const ld = (...nodes: object[]) =>

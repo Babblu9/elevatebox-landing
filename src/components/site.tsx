@@ -347,7 +347,7 @@ export function Footer() {
   const cols = [
     {
       h: "Company",
-      links: [...FLAT_NAV, ...TAIL_NAV, ...CATEGORIES.filter((c) => !["services", "technologies"].includes(c.key)).map((c) => ({ label: c.label, href: c.base }))],
+      links: [...FLAT_NAV, ...TAIL_NAV, { label: "RL environments & AI data", href: "/ai-training-data-rl-environments" }, ...CATEGORIES.filter((c) => !["services", "technologies"].includes(c.key)).map((c) => ({ label: c.label, href: c.base }))],
     },
     { h: "Services", links: list("services") },
     { h: "Technologies", links: list("technologies") },
