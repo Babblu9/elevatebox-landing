@@ -1,7 +1,8 @@
 // Hyderabad landing pages: one dataset, one template (components/hyderabad-landing.tsx).
 // Built from the 13 Oct 2026 page-1 study of "mobile app development company in Hyderabad".
 // Facts only from COMPANY, CREDENTIALS, PROJECTS and what the team has confirmed; no ratings,
-// client quotes or price ranges until real ones exist.
+// client quotes or ElevateBox price lists until real ones exist. guide.pricing shows market
+// ranges (from the Nov 2026 competitor study), labelled as such, never as our prices.
 
 export type HydPage = {
   path: string;
@@ -30,7 +31,15 @@ export type HydPage = {
   areas?: string[];
   /** Pages for clients outside India (lib/global.ts): no prices, book-a-call CTA, own local band. */
   intl?: { country: string; local: { h2: string; body: string; chips: string[] } };
+  /** Buyer's-guide bands: market price tiers with timelines, a hiring checklist and the ₹499 call CTA. */
+  guide?: {
+    call: { href: string; label: string };
+    pricing: { h2: string; lead: string; tiers: { t: string; range: string; time: string; d: string }[]; notes: string[] };
+    checklist: { h2: string; lead: string; items: { t: string; d: string }[] };
+  };
 };
+
+export const STRATEGY_CALL = { href: "https://consult.elevatebox.in/499/", label: "Book a ₹499 strategy call" };
 
 export const APP_PILLAR = { label: "Mobile app development services", href: "/services/mobile-app-development" };
 export const AI_PILLAR = { label: "AI solutions", href: "/ai-solutions" };
@@ -109,9 +118,9 @@ const SHARED_FAQS = [
 const PAGES: HydPage[] = [
   {
     path: "/mobile-app-development-company-hyderabad",
-    title: "Mobile App Development Company in Hyderabad",
+    title: "Mobile App Development Company in Hyderabad (2026)",
     description:
-      "ElevateBox is a mobile app development company in Hyderabad building iOS, Android, Flutter and AI apps for startups and enterprises. 380+ apps shipped.",
+      "Choosing the best mobile app development company in Hyderabad? 2026 app costs in ₹, timelines, a 10-point hiring checklist, and how ElevateBox builds apps.",
     h1: "Mobile App Development Company in Hyderabad",
     sub: "iOS, Android, Flutter, React Native and AI-powered apps, designed, built and maintained by one Hyderabad team.",
     intro:
@@ -140,14 +149,51 @@ const PAGES: HydPage[] = [
     stack: { h2: "Technology stack", groups: STACK_APP },
     industries: { h2: "Industries we build mobile apps for", items: INDUSTRIES_APP },
     cases: { h2: "Case studies: apps we built and still run", slugs: ["vamshi-farms", "8meds", "medibag"] },
+    guide: {
+      call: STRATEGY_CALL,
+      pricing: {
+        h2: "What an app costs in Hyderabad in 2026, and how long it takes",
+        lead: "Typical ranges Hyderabad agencies quote for a first version, from public agency price pages and directories we reviewed in November 2026. They are market ranges, not an ElevateBox price list: freelancers come in lower, large IT firms higher.",
+        tiers: [
+          { t: "Simple app", range: "₹1.5–4 lakh", time: "6–10 weeks", d: "A handful of screens, login, a catalogue or content, a basic admin panel. Usually one Flutter codebase for both stores." },
+          { t: "Business app", range: "₹4–12 lakh", time: "3–4 months", d: "User accounts, Razorpay or UPI payments, notifications, an admin panel with roles, links to your CRM or WhatsApp." },
+          { t: "Marketplace or on-demand app", range: "₹12–30 lakh", time: "4–6 months", d: "Two or three apps (customer, partner, admin), live tracking, payouts, chat and a heavier backend." },
+          { t: "Complex or AI-heavy platform", range: "₹25 lakh and up", time: "6 months or more", d: "AI voice or chat on your own data, document reading, offline-first use, compliance work and many integrations." },
+        ],
+        notes: [
+          "Budget about 15–20% of the build cost each year for maintenance: OS updates, fixes and small changes.",
+          "Running costs sit outside the build: Apple Developer Program ($99 a year), Google Play ($25 once), cloud hosting, SMS, WhatsApp and AI usage.",
+          "A quote far below these ranges usually leaves out the backend, admin panel, testing or store launch. Ask what is included, line by line.",
+          "Add one to two weeks at the end for App Store and Play Store review.",
+        ],
+      },
+      checklist: {
+        h2: "How to choose and hire an app development company in Hyderabad",
+        lead: "Directories list hundreds of Hyderabad app companies, and some placements are paid. These ten checks separate the teams that ship from the ones that only pitch.",
+        items: [
+          { t: "Install their live apps", d: "Ask for App Store and Play Store links to apps they built that are still live and updated, not just design mock-ups." },
+          { t: "Meet the people who will build it", d: "Confirm the engineers on the sales call work on your project, and that nothing is passed to a subcontractor." },
+          { t: "Code and accounts in your name", d: "Repository, cloud and store developer accounts created under your company from day one, written into the contract." },
+          { t: "Written scope before any build", d: "Screens, features, integrations and what is out of scope, with a fixed price or a capped estimate." },
+          { t: "Pay against builds, not dates", d: "Milestone payments tied to builds you can install. Be wary of paying most of the money up front." },
+          { t: "A build on your phone every two weeks", d: "TestFlight or Play Store internal testing builds, so you see progress instead of status reports." },
+          { t: "Testing on real phones", d: "Ask who tests, and whether they check low-end Android phones and weak networks, not just the latest iPhone." },
+          { t: "Support terms in writing", d: "Bug response time, monthly maintenance cost, and who handles OS updates after launch." },
+          { t: "Registration and references", d: "Check the company's CIN and GST number, and speak to two past clients yourself. Treat directory ratings with care." },
+          { t: "Ask what they would cut", d: "A good team proposes a smaller first version and tells you what to leave out of it. One that agrees to everything is guessing." },
+        ],
+      },
+    },
     cost: {
-      h2: "How much does mobile app development cost in Hyderabad?",
-      lead: "The cost of an app depends on six things, below. We price yours in writing after a ₹3,499 requirement analysis, so you know the full build cost before development starts.",
+      h2: "What decides the cost of your app",
+      lead: "Where your app lands in those ranges depends on six things, below. We price yours in writing after a ₹3,499 requirement analysis, so you know the full build cost before development starts.",
       drivers: COST_DRIVERS,
     },
     faqs: [
-      { q: "How much does mobile app development cost in Hyderabad?", a: "It depends on the platforms, the number of screens, integrations such as payments, the backend and any AI features. We start with a ₹3,499 requirement analysis that ends in a written quotation, so you know the full cost before any development starts." },
-      { q: "How long does it take to build an iOS or Android app?", a: "Design takes about two to three weeks, then the build runs in two-week sprints, each ending in an app you can install. Your quotation fixes the timeline for your scope; store review adds one to two weeks at launch." },
+      { q: "How much does it cost to build a mobile app in Hyderabad?", a: "In 2026, Hyderabad agencies typically quote ₹1.5–4 lakh for a simple app, ₹4–12 lakh for a business app with payments and an admin panel, ₹12–30 lakh for a marketplace or on-demand app, and ₹25 lakh and up for complex or AI-heavy platforms. Add 15–20% a year for maintenance. These are market ranges, not our price list: we quote your app in writing after a ₹3,499 requirement analysis." },
+      { q: "How long does it take to build an app in Hyderabad?", a: "Roughly 6–10 weeks for a simple app, 3–4 months for a business app, 4–6 months for a marketplace and 6 months or more for a complex platform. Design takes two to three weeks, the build runs in two-week sprints that each end in an app you can install, and store review adds one to two weeks at launch." },
+      { q: "How do I hire app developers in Hyderabad?", a: "First decide whether you want a team to deliver the whole app or developers to join your own team. Shortlist three to five companies from live apps you can install, not from rankings alone. Then check code ownership, written scope, milestone payments, testing and support terms, speak to two past clients, and start with a paid requirement analysis before committing to the full build." },
+      { q: "What should an app development quotation include?", a: "The screens and features, platforms, backend and admin panel, integrations, design, testing, store launch, a timeline with milestones, payment terms, who owns the code and accounts, and the monthly cost of support after launch. Anything not written down is usually extra later." },
       { q: "Do you build iOS and Android together with Flutter or React Native?", a: "Yes, for most business apps. One Flutter or React Native codebase ships to both stores. We pick native Kotlin and Swift when the app leans on the device: background work, Bluetooth, widgets or heavy media." },
       { q: "Can you build an app for my existing website or software?", a: "Yes. We connect the app to your current website, database, CRM or ERP through APIs, and add the missing APIs when there are none." },
       { q: "Do you provide app maintenance after launch?", a: "Yes. The same team covers OS upgrades, dependency updates and fixes on a monthly scope, and answers any bug or problem in under 6 hours." },

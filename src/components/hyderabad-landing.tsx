@@ -116,7 +116,7 @@ export function HyderabadLanding({ page }: { page: HydPage }) {
               Built by product people from Google, Zomato and Y Combinator-backed startups.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <PillCta href={book} className="justify-between sm:justify-start">{intl ? "Book a call" : "Get a quote"}</PillCta>
+              <PillCta href={book ?? page.guide?.call.href} className="justify-between sm:justify-start">{intl ? "Book a call" : page.guide ? page.guide.call.label : "Get a quote"}</PillCta>
               <a href={WA} className="rounded-full px-6 py-3 text-center text-sm font-semibold text-white ring-[1.5px] ring-inset ring-white/80 transition-colors hover:bg-white/10">
                 Message us on WhatsApp
               </a>
@@ -279,7 +279,44 @@ export function HyderabadLanding({ page }: { page: HydPage }) {
           </Link>
         </Band>
 
-        <Band id="cost">
+        {page.guide && (
+          <Band id="pricing">
+            <H2 id="pricing" lead={page.guide.pricing.lead}>
+              {page.guide.pricing.h2}
+            </H2>
+            <div className="mt-10 overflow-hidden rounded-3xl border border-line">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-canvas">
+                  <tr>
+                    <th className="p-4 font-semibold text-ink sm:p-5">Type of app</th>
+                    <th className="hidden p-4 font-semibold text-ink sm:table-cell sm:p-5">Typical cost</th>
+                    <th className="hidden p-4 font-semibold text-ink sm:table-cell sm:p-5">Timeline</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {page.guide.pricing.tiers.map((t) => (
+                    <tr key={t.t} className="border-t border-line">
+                      <th scope="row" className="p-4 align-top sm:p-5">
+                        <span className="font-semibold text-ink">{t.t}</span>
+                        <span className="mt-1 block font-semibold text-electric sm:hidden">{`${t.range} · ${t.time}`}</span>
+                        <span className="mt-1 block font-normal text-ink-3">{t.d}</span>
+                      </th>
+                      <td className="hidden whitespace-nowrap p-4 align-top font-semibold text-ink sm:table-cell sm:p-5">{t.range}</td>
+                      <td className="hidden whitespace-nowrap p-4 align-top text-ink-2 sm:table-cell sm:p-5">{t.time}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+              {page.guide.pricing.notes.map((n) => (
+                <li key={n} className="rounded-2xl bg-canvas p-4 text-sm leading-relaxed text-ink-2">{n}</li>
+              ))}
+            </ul>
+          </Band>
+        )}
+
+        <Band id="cost" tint={!!page.guide}>
           <H2 id="cost" lead={page.cost.lead}>
             {page.cost.h2}
           </H2>
@@ -302,6 +339,34 @@ export function HyderabadLanding({ page }: { page: HydPage }) {
             </table>
           </div>
         </Band>
+
+        {page.guide && (
+          <Band id="checklist">
+            <H2 id="checklist" lead={page.guide.checklist.lead}>
+              {page.guide.checklist.h2}
+            </H2>
+            <ol className="mt-10 grid gap-4 sm:grid-cols-2">
+              {page.guide.checklist.items.map((c, k) => (
+                <li key={c.t} className="flex gap-4 rounded-3xl border border-line p-6">
+                  <span className="font-display text-2xl font-bold text-electric">{String(k + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3 className="text-lg font-bold">{c.t}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-3">{c.d}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a href={page.guide.call.href} className="rounded-full bg-amber px-6 py-3.5 text-center text-sm font-semibold text-amber-ink transition-colors hover:bg-[#ffbf47]">
+                {page.guide.call.label}
+              </a>
+              <Link href="/hire-mobile-app-developers-hyderabad" className="text-center text-sm font-semibold text-ink hover:underline">
+                Hiring individual developers instead? Read how it works →
+              </Link>
+            </div>
+            <p className="mt-3 text-sm text-ink-4">30 minutes on your idea, the right first version and a realistic budget.</p>
+          </Band>
+        )}
 
         <Band id="local" tint>
           <H2 id="local">{intl ? intl.local.h2 : "Based in Hyderabad"}</H2>
