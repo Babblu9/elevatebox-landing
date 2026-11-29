@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seoTitle } from "@/lib/seo";
 import Link from "next/link";
 import { COMPANY, OG_IMG } from "@/lib/content";
 import { GLOBAL_GROUPS } from "@/lib/global";
@@ -11,10 +12,10 @@ const DESCRIPTION =
   "AI and app development for clients outside India: AI agents, voice agents and apps for the UAE, Saudi Arabia, Qatar, the USA, UK, Germany and the Netherlands.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: seoTitle(TITLE) },
   description: DESCRIPTION,
   alternates: { canonical: "/global" },
-  openGraph: { images: [OG_IMG], title: `${TITLE} | ElevateBox`, description: DESCRIPTION, url: "/global", type: "website" },
+  openGraph: { images: [OG_IMG], title: seoTitle(TITLE), description: DESCRIPTION, url: "/global", type: "website" },
 };
 
 export default function GlobalHub() {

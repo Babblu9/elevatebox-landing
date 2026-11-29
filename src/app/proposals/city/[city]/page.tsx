@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seoTitle } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { COMPANY, OG_IMG } from "@/lib/content";
@@ -23,10 +24,10 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
   const t = title(city);
   const d = `12-month growth plans for ${city} businesses by industry: tech, automation, strategy and Meta ads, with Month 6 and Month 12 numbers.`.slice(0, 160);
   return {
-    title: t.length > 47 ? { absolute: t } : t,
+    title: { absolute: seoTitle(t) },
     description: d,
     alternates: { canonical: `/proposals/city/${citySlug(city)}` },
-    openGraph: { images: [OG_IMG], title: t, description: d, type: "article" },
+    openGraph: { images: [OG_IMG], title: seoTitle(t), description: d, type: "article" },
   };
 }
 

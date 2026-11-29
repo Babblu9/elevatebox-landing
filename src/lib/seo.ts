@@ -13,8 +13,45 @@ export const fit = (...c: string[]) =>
 /** base alone if it already fits, else base plus the first tail that lands it in the window. */
 export const withTail = (base: string, tails: string[]) => fit(base, ...tails.map((t) => `${base} ${t}`));
 
-/** title is the full <title>, brand included (the layout template is bypassed). */
+/** s cut to max characters at a word boundary, without a dangling connector, comma or open bracket. */
+export const clip = (s: string, max: number) => {
+  if (s.length <= max) return s;
+  let c = s.slice(0, max + 1).replace(/\s+\S*$/, "") || s.slice(0, max);
+  if ((c.match(/\(/g) ?? []).length > (c.match(/\)/g) ?? []).length) c = c.slice(0, c.lastIndexOf("("));
+  return c.replace(/(\s+(and|of|the|for|in|at|by|&|-|–|—|\|))+$/i, "").replace(/[\s,;:.\-–—|&/(]+$/, "");
+};
+
+/** A full <title> kept to 60 characters: as given, else with a plain " | ElevateBox", else no brand, else clipped. */
+export const fitTitle = (full: string) => {
+  if (full.length <= 60) return full;
+  const base = full.replace(/\s+\|[^|]*$/, "");
+  return [`${base} | ElevateBox`, base].find((t) => t.length <= 60) ?? clip(base, 60);
+};
+
+/** <title> for a page keyword: brand appended only when it fits in 60 characters. */
+export const seoTitle = (t: string) => fitTitle(`${t} | ElevateBox`);
+
+/** A meta description kept to 160 characters: leading whole sentences when they fill 110+, else clipped at a word. */
+export const fitDesc = (d: string) => {
+  if (d.length <= 160) return d;
+  let whole = "";
+  for (const s of d.match(/[^.!?]+[.!?]+(\s+|$)/g) ?? []) {
+    if ((whole + s).trim().length > 158) break;
+    whole += s;
+  }
+  whole = whole.trim();
+  return whole.length >= 110 ? whole : `${clip(d, 154)}…`;
+};
+
+/** Full <title> (brand included, the layout template is bypassed) and description, fitted to 60 and 160 characters. */
 export const pageMeta = (
+  fullTitle: string,
+  fullDescription: string,
+  path: string,
+  article?: { publishedTime: string },
+): Metadata => pageMetaFitted(fitTitle(fullTitle), fitDesc(fullDescription), path, article);
+
+const pageMetaFitted = (
   title: string,
   description: string,
   path: string,

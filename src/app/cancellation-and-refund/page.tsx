@@ -10,6 +10,7 @@ export default function Page() {
     <LegalPage
       title="Cancellation & Refund Policy"
       crumb="Cancellation & Refund"
+      path="/cancellation-and-refund"
       updated="2 August 2026"
       intro="This policy explains how cancellations, pauses, and refunds are handled across our engagement types. Where a signed statement of work specifies different terms, that document takes precedence."
       sections={[

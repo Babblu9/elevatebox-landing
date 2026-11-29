@@ -1,6 +1,7 @@
 import { COMPANY } from "@/lib/content";
 import { Header, Footer } from "@/components/site";
 import { PageHero, Section } from "@/components/blocks";
+import { JsonLd, ORG, breadcrumb, ld, webPage } from "@/lib/schema";
 
 // ponytail: one template for all three policy pages. Content is a plain
 // starting draft — have counsel review before publishing. Not legal advice.
@@ -8,12 +9,14 @@ import { PageHero, Section } from "@/components/blocks";
 export function LegalPage({
   title,
   crumb,
+  path,
   updated,
   intro,
   sections,
 }: {
   title: string;
   crumb: string;
+  path: string;
   updated: string;
   intro: string;
   sections: { h: string; p: string[] }[];
@@ -22,6 +25,7 @@ export function LegalPage({
     <>
       <Header />
       <main className="flex-1">
+        <JsonLd json={ld(ORG, webPage("WebPage", title, intro, path), breadcrumb([{ name: crumb, path }]))} />
         <PageHero
           eyebrow="Legal"
           title={title}

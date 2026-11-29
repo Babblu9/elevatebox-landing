@@ -86,3 +86,15 @@ export const service = (name: string, description: string, path: string, service
 export const JsonLd = ({ json }: { json: string }) => (
   <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />
 );
+
+/** WebPage (or a subtype such as CollectionPage, ContactPage) for pages with no richer type. */
+export const webPage = (type: string, name: string, description: string, path: string, extra: object = {}) => ({
+  "@type": type,
+  "@id": url(`${path}#webpage`),
+  name,
+  description,
+  url: url(path),
+  inLanguage: "en-IN",
+  publisher: { "@id": ORG["@id"] },
+  ...extra,
+});
