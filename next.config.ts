@@ -28,6 +28,8 @@ const nextConfig: NextConfig = {
     return [
       // Free-call static ads (Meta campaign "Free call with Charan") link here; /book/499 is the free call now.
       { source: "/book/free", destination: "/tech-consultation", permanent: false },
+      // Same business listed twice (two websites); one plan stays.
+      { source: "/proposals/varsha-engineering-co-hyderabad-2", destination: "/proposals/varsha-engineering-co-hyderabad", permanent: true },
       ...AD_PAGES.flatMap(([path, tier]) => [
       { source: `/book/${tier}`, destination: path, permanent: true },
       { source: `/book/${tier}/form`, destination: `${path}/form`, permanent: true },

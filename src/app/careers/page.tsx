@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
+import { JsonLd, ORG, breadcrumb, ld, webPage } from "@/lib/schema";
 import Link from "next/link";
-import { JOBS } from "@/lib/content";
+import { COMPANY, JOBS } from "@/lib/content";
 import { Header, Footer } from "@/components/site";
 import { CtaBand, PageHero, Section } from "@/components/blocks";
 
-export const metadata: Metadata = pageMeta("Careers: Engineering & Design Jobs in Hyderabad | ElevateBox", "Engineering, design and growth jobs at ElevateBox, Hyderabad, hybrid or remote. Build products for 175+ organisations, with family health cover from day one.", "/careers");
+const META_TITLE = "Careers: Engineering & Design Jobs in Hyderabad | ElevateBox";
+const META_DESC = "Engineering, design and growth jobs at ElevateBox, Hyderabad, hybrid or remote. Build products for 175+ organisations, with family health cover from day one.";
+export const metadata: Metadata = pageMeta(META_TITLE, META_DESC, "/careers");
 
 const PERKS = [
   { t: "Real ownership", d: "You own features end to end, including the production behaviour after release." },
@@ -23,6 +26,7 @@ export default function CareersPage() {
     <>
       <Header />
       <main className="flex-1">
+        <JsonLd json={ld(ORG, webPage("WebPage", META_TITLE, META_DESC, "/careers", { mainEntity: { "@type": "ItemList", itemListElement: JOBS.map((j, i) => ({ "@type": "ListItem", position: i + 1, name: j.title, url: `${COMPANY.site}/careers/${j.slug}` })) } }), breadcrumb([{ name: "Careers", path: "/careers" }]))} />
         <PageHero
           eyebrow="Careers"
           title="Build things that go into production"

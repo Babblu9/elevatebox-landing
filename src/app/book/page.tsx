@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
+import { JsonLd, ORG, breadcrumb, ld, webPage, faqPage } from "@/lib/schema";
 import { COMPANY, DISCOVERY } from "@/lib/content";
 import { Header, Footer } from "@/components/site";
 import { DiscoveryOffer, Faq, PageHero, Section } from "@/components/blocks";
@@ -26,6 +27,7 @@ export default function BookPage() {
     <>
       <Header />
       <main className="flex-1">
+        <JsonLd json={ld(ORG, webPage("WebPage", TITLE, DESCRIPTION, "/book"), breadcrumb([{ name: "Book", path: "/book" }]), faqPage(BOOK_FAQS))} />
         <PageHero
           eyebrow={`${DISCOVERY.price} · Requirement analysis and quotation`}
           title="Book your product requirement analysis"

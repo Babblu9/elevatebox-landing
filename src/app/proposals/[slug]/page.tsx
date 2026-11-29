@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { COMPANY, OG_IMG } from "@/lib/content";
-import { PROPOSALS, citySlug, getProposal, industrySlug } from "@/lib/proposals";
+import { PROPOSALS, citySlug, getProposal, industrySlug, planMetaTitle, planTitle } from "@/lib/proposals";
 import { cityTier, plan } from "@/lib/growth";
 import { GrowthPlan, range } from "@/components/growth-plan";
 import { Header, Footer } from "@/components/site";
 import { CtaBand, PageHero, Section } from "@/components/blocks";
+import { fitDesc } from "@/lib/seo";
 import { JsonLd, ORG, breadcrumb, ld } from "@/lib/schema";
 
 export const dynamicParams = false;
@@ -15,9 +16,9 @@ export function generateStaticParams() {
   return PROPOSALS.map((p) => ({ slug: p.slug }));
 }
 
-const title = (p: { name: string; city: string }) => `Growth Plan for ${p.name}, ${p.city}`;
+const title = planTitle;
 const desc = (p: { name: string; city: string }) =>
-  `A 12-month growth plan for ${p.name} in ${p.city}: tech, automation, strategy and Meta ads, with the funnel and Month 6 and Month 12 numbers.`.slice(0, 160);
+  `A 12-month growth plan for ${p.name} in ${p.city}: tech, automation, strategy and Meta ads, with the funnel and Month 6 and Month 12 numbers.`;
 
 export async function generateMetadata({
   params,
@@ -27,12 +28,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const p = getProposal(slug);
   if (!p) return {};
-  const t = title(p);
   return {
-    title: t.length > 47 ? { absolute: t } : t,
-    description: desc(p),
+    title: { absolute: planMetaTitle(p) },
+    description: fitDesc(desc(p)),
     alternates: { canonical: `/proposals/${p.slug}` },
-    openGraph: { images: [OG_IMG], title: t, description: desc(p), type: "article", publishedTime: p.date },
+    openGraph: { images: [OG_IMG], title: planMetaTitle(p), description: fitDesc(desc(p)), type: "article", publishedTime: p.date },
   };
 }
 

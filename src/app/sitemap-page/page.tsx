@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
+import { JsonLd, ORG, breadcrumb, ld, webPage } from "@/lib/schema";
 import Link from "next/link";
 import { CATEGORIES, JOBS, POSTS } from "@/lib/content";
 import { Header, Footer } from "@/components/site";
 import { PageHero, Section } from "@/components/blocks";
 
-export const metadata: Metadata = pageMeta("Sitemap: Every Page on the ElevateBox Website", "Every page on elevatebox.in in one list: app, web and AI services, industries, technologies, locations, Hyderabad pages, blog posts, careers and policies.", "/sitemap-page");
+const META_TITLE = "Sitemap: Every Page on the ElevateBox Website";
+const META_DESC = "Every page on elevatebox.in in one list: app, web and AI services, industries, technologies, locations, Hyderabad pages, blog posts, careers and policies.";
+export const metadata: Metadata = pageMeta(META_TITLE, META_DESC, "/sitemap-page");
 
 const PAGES = [
   { label: "Home", href: "/" },
@@ -60,6 +63,7 @@ export default function SitemapPage() {
     <>
       <Header />
       <main className="flex-1">
+        <JsonLd json={ld(ORG, webPage("WebPage", META_TITLE, META_DESC, "/sitemap-page"), breadcrumb([{ name: "Sitemap", path: "/sitemap-page" }]))} />
         <PageHero
           eyebrow="Sitemap"
           title="Every page on this site"

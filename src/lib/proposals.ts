@@ -3,6 +3,7 @@
 // These businesses are NOT clients; every page says so and offers correction or removal.
 import data from "./proposals.json";
 import companies from "./companies.json";
+import { clip, seoTitle } from "./seo";
 
 export type Proposal = {
   slug: string;
@@ -48,3 +49,14 @@ export const industrySlug = slugify;
 export const citySlug = slugify;
 export const industryBySlug = (s: string) => proposalIndustries().find((i) => slugify(i) === s);
 export const cityBySlug = (s: string) => proposalCities().find((c) => slugify(c) === s);
+
+/** H1 and headline of a plan page. */
+export const planTitle = (p: { name: string; city: string }) => `Growth Plan for ${p.name}, ${p.city}`;
+
+/** <title> of a plan page, at most 60 characters: a long name loses its legal suffix, then is clipped at a word (no brand). */
+export const planMetaTitle = (p: { name: string; city: string }) => {
+  const room = 60 - planTitle({ ...p, name: "" }).length;
+  if (p.name.length <= room) return seoTitle(planTitle(p));
+  const name = clip(p.name.replace(/\s+(private\s+limited|pvt\.?\s+ltd\.?|limited|ltd\.?|llp)$/i, ""), room).replace(/\s+(private|pvt\.?)$/i, "");
+  return planTitle({ ...p, name });
+};

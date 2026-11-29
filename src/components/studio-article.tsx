@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { COMPANY, OG_IMG } from "@/lib/content";
 import type { CmsPage, CmsPost } from "@/lib/cms";
+import { fitDesc, seoTitle } from "@/lib/seo";
 import { Header, Footer } from "@/components/site";
 import { AuthorBox, BlogCover, Byline, COL, FaqCards, PriceCta, RichHero, Toc } from "@/components/inner";
 import { StudioBody } from "@/components/studio-body";
@@ -16,10 +17,10 @@ export function studioMetadata(p: CmsPost | CmsPage, path: string): Metadata {
   const image = p.ogImageUrl ?? p.imageUrl ?? OG_IMG;
   const page = "id" in p ? p : null;
   return {
-    title: p.title.length > 47 ? { absolute: p.title } : p.title,
-    description: p.description,
+    title: { absolute: seoTitle(p.title) },
+    description: fitDesc(p.description),
     alternates: { canonical: path },
-    openGraph: { images: [image], title: p.title, description: p.description, type: "article", publishedTime: p.publishedAt ?? undefined },
+    openGraph: { images: [image], title: seoTitle(p.title), description: fitDesc(p.description), type: "article", publishedTime: p.publishedAt ?? undefined },
     robots: page?.noindex ? { index: false, follow: false } : undefined,
     other: page ? { "studio-page": page.id } : undefined,
   };

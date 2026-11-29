@@ -10,6 +10,7 @@ export default function Page() {
     <LegalPage
       title="Privacy Policy"
       crumb="Privacy Policy"
+      path="/privacy-policy"
       updated="2 August 2026"
       intro={`This policy explains what personal information ${COMPANY.legal} collects through this website and our client engagements, why we collect it, how long we keep it, and the choices you have.`}
       sections={[

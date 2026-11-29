@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { fitDesc, seoTitle } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { OG_IMG } from "@/lib/content";
 import { GLOBAL_PAGES, globalPage } from "@/lib/global";
@@ -16,10 +17,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = globalPage((await params).slug);
   if (!page) return {};
   return {
-    title: page.title,
-    description: page.description,
+    title: { absolute: seoTitle(page.title) },
+    description: fitDesc(page.description),
     alternates: { canonical: page.path },
-    openGraph: { images: [OG_IMG], title: `${page.title} | ElevateBox`, description: page.description, url: page.path, type: "website" },
+    openGraph: { images: [OG_IMG], title: seoTitle(page.title), description: fitDesc(page.description), url: page.path, type: "website" },
   };
 }
 

@@ -199,11 +199,19 @@ for f in crawl["items"]:
 
 items.sort(key=lambda x: -x["_score"])
 items = items[:LIMIT]
-slugs = set()
-for i, it in enumerate(items):
+# One plan per business and city: the same name listed twice (e.g. two websites) is a duplicate page.
+seen, slugs, kept = set(), set(), []
+for it in items:
+    key = (it["name"].strip().lower(), it["city"])
+    if key in seen:
+        continue
+    seen.add(key)
     while it["slug"] in slugs:
         it["slug"] += "-2"
     slugs.add(it["slug"])
+    kept.append(it)
+items = kept
+for i, it in enumerate(items):
     it["date"] = (FIRST + datetime.timedelta(weeks=i // PER_WEEK)).isoformat()
     del it["_score"]
 

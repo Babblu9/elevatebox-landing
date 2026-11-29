@@ -105,5 +105,14 @@ const count = {};
 for (const r of bad) for (const i of r.issues) { const k = i.replace(/\(.*\)|\d+ /g, "").trim(); count[k] = (count[k] ?? 0) + 1; }
 console.log(`\n${rows.length} key pages, ${rows.length - bad.length} pass, ${bad.length} with issues`);
 for (const [k, v] of Object.entries(count).sort((a, b) => b[1] - a[1])) console.log(`  ${v}\t${k}`);
+// Every built page in the sitemap: title <= 60, description <= 160, valid JSON-LD present.
+const site = pages.filter((p) => inSitemap(p.path)).map((p) => {
+  const lds = [...p.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  let ld = lds.length > 0;
+  for (const m of lds) try { JSON.parse(m[1]); } catch { ld = false; }
+  return { path: p.path, issues: [p.title.length > 60 && `title ${p.title.length}`, p.desc.length > 160 && `description ${p.desc.length}`, !ld && "no valid JSON-LD"].filter(Boolean) };
+}).filter((r) => r.issues.length);
+for (const r of site) console.log(`${r.path}: ${r.issues.join(", ")}`);
+console.log(`sitewide: ${site.length} sitemap pages over 60/160 characters or without valid JSON-LD`);
 const missing = Object.keys(PILLARS).filter((p) => !pages.some((pg) => pg.path === p));
 if (missing.length) console.log(`  missing pillar pages: ${missing.join(", ")}`);

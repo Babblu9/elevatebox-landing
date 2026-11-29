@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { COMPANY, OG_IMG } from "@/lib/content";
-import { COMPANIES } from "@/lib/proposals";
+import { COMPANIES, planMetaTitle, planTitle } from "@/lib/proposals";
 import { CompanyPlan } from "@/components/company-plan";
 import { Header, Footer } from "@/components/site";
 import { CtaBand } from "@/components/blocks";
+import { fitDesc } from "@/lib/seo";
 import { JsonLd, ORG, breadcrumb, ld } from "@/lib/schema";
 
 // ponytail: ~4,800 pages render on first visit and stay cached (ISR), so builds stay fast.
@@ -15,19 +16,18 @@ export function generateStaticParams() {
 }
 
 const get = (slug: string) => COMPANIES.find((c) => c.slug === slug);
-const title = (c: { name: string; city: string }) => `Growth Plan for ${c.name}, ${c.city}`;
+const title = planTitle;
 const desc = (c: { name: string; city: string; industry: string }) =>
-  `A 12-month growth plan for ${c.name}, a new ${c.industry.toLowerCase()} business in ${c.city}: tech, automation, strategy and Meta ads, with Month 6 and Month 12 numbers.`.slice(0, 160);
+  `A 12-month growth plan for ${c.name}, a new ${c.industry.toLowerCase()} business in ${c.city}: tech, automation, strategy and Meta ads, with Month 6 and Month 12 numbers.`;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const c = get((await params).slug);
   if (!c) return {};
-  const t = title(c);
   return {
-    title: t.length > 47 ? { absolute: t } : t,
-    description: desc(c),
+    title: { absolute: planMetaTitle(c) },
+    description: fitDesc(desc(c)),
     alternates: { canonical: `/proposals/company/${c.slug}` },
-    openGraph: { images: [OG_IMG], title: t, description: desc(c), type: "article" },
+    openGraph: { images: [OG_IMG], title: planMetaTitle(c), description: fitDesc(desc(c)), type: "article" },
   };
 }
 

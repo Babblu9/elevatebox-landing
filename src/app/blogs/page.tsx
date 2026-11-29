@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
+import { JsonLd, ORG, breadcrumb, ld, webPage } from "@/lib/schema";
 import fs from "node:fs";
 import path from "node:path";
 import Image from "next/image";
 import Link from "next/link";
-import { POSTS, POST_CATEGORIES, postCover } from "@/lib/content";
+import { COMPANY, POSTS, POST_CATEGORIES, postCover } from "@/lib/content";
 import { pageImage } from "@/components/inner";
 import { getStudioPosts } from "@/lib/cms";
 import { Header, Footer } from "@/components/site";
 import { CtaBand, PageHero, Section } from "@/components/blocks";
 
-export const metadata: Metadata = pageMeta("Tech & App Development Blog | ElevateBox", "Practical writing on app development cost, tech choices, delivery and AI from ElevateBox, the Hyderabad team behind 380+ apps for 175+ organisations.", "/blogs");
+const META_TITLE = "Tech & App Development Blog | ElevateBox";
+const META_DESC = "Practical writing on app development cost, tech choices, delivery and AI from ElevateBox, the Hyderabad team behind 380+ apps for 175+ organisations.";
+export const metadata: Metadata = pageMeta(META_TITLE, META_DESC, "/blogs");
 
 const fmt = (iso: string) =>
   iso && new Date(iso).toLocaleDateString("en-IN", {
@@ -44,6 +47,7 @@ export default async function BlogIndex() {
     <>
       <Header />
       <main className="flex-1">
+        <JsonLd json={ld(ORG, webPage("CollectionPage", META_TITLE, META_DESC, "/blogs", { mainEntity: { "@type": "Blog", "@id": `${COMPANY.site}/blogs#blog`, name: "ElevateBox Blog", publisher: { "@id": ORG["@id"] }, blogPost: cards.map((c) => ({ "@type": "BlogPosting", headline: c.title, url: `${COMPANY.site}/blogs/${c.slug}`, ...(c.date ? { datePublished: c.date } : {}) })) } }), breadcrumb([{ name: "Blogs", path: "/blogs" }]))} />
         <PageHero
           eyebrow="Blog"
           title="Notes from the delivery floor"

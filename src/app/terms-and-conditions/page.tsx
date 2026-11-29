@@ -10,6 +10,7 @@ export default function Page() {
     <LegalPage
       title="Terms & Conditions"
       crumb="Terms & Conditions"
+      path="/terms-and-conditions"
       updated="2 August 2026"
       intro={`These terms govern your use of this website and, where no separate signed agreement exists, our provision of services. Where a signed master services agreement or statement of work exists, that document takes precedence over these terms.`}
       sections={[
