@@ -289,7 +289,6 @@ export function HyderabadLanding({ page }: { page: HydPage }) {
                 <thead className="bg-canvas">
                   <tr>
                     <th className="p-4 font-semibold text-ink sm:p-5">Type of app</th>
-                    <th className="hidden p-4 font-semibold text-ink sm:table-cell sm:p-5">Typical cost</th>
                     <th className="hidden p-4 font-semibold text-ink sm:table-cell sm:p-5">Timeline</th>
                   </tr>
                 </thead>
@@ -298,10 +297,9 @@ export function HyderabadLanding({ page }: { page: HydPage }) {
                     <tr key={t.t} className="border-t border-line">
                       <th scope="row" className="p-4 align-top sm:p-5">
                         <span className="font-semibold text-ink">{t.t}</span>
-                        <span className="mt-1 block font-semibold text-electric sm:hidden">{`${t.range} · ${t.time}`}</span>
+                        <span className="mt-1 block font-semibold text-electric sm:hidden">{t.time}</span>
                         <span className="mt-1 block font-normal text-ink-3">{t.d}</span>
                       </th>
-                      <td className="hidden whitespace-nowrap p-4 align-top font-semibold text-ink sm:table-cell sm:p-5">{t.range}</td>
                       <td className="hidden whitespace-nowrap p-4 align-top text-ink-2 sm:table-cell sm:p-5">{t.time}</td>
                     </tr>
                   ))}
@@ -424,6 +422,14 @@ export function HyderabadLanding({ page }: { page: HydPage }) {
                     <a href={book} className="rounded-full bg-amber px-6 py-3.5 text-center text-sm font-semibold text-white transition-colors hover:bg-[#ffbf47]">Book on WhatsApp</a>
                     <a href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(`Call about ${page.h1}`)}`} className="rounded-full border border-line px-6 py-3.5 text-center text-sm font-semibold text-navy hover:border-navy/40">Email us</a>
                   </div>
+                </div>
+              ) : page.guide ? (
+                // ponytail: guide pages show no prices (owner, Nov 2026), so the ₹499 call replaces the priced offer
+                <div className="rounded-3xl border border-line bg-white p-7 sm:p-10">
+                  <p className="text-sm font-semibold text-navy">30-minute strategy call</p>
+                  <h3 className="mt-3 text-2xl font-semibold sm:text-3xl">Get an exact quote for your app</h3>
+                  <p className="mt-4 text-sm leading-relaxed text-ink-2">Cost depends on scope. On a 30-minute call we go through your app with you and follow up with a written quotation and timeline.</p>
+                  <a href={page.guide.call.href} className="mt-8 inline-block rounded-full bg-amber px-6 py-3.5 text-center text-sm font-semibold text-white transition-colors hover:bg-[#ffbf47]">{page.guide.call.label}</a>
                 </div>
               ) : (
                 <DiscoveryOffer />
