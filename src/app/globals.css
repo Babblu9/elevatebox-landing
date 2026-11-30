@@ -308,3 +308,11 @@ html[data-ab="b"] .ab-b { display: inline; }
 .studio-body th, .studio-body td { border: 1px solid var(--color-line); padding: 0.6em 0.8em; text-align: left; vertical-align: top; }
 .studio-body th { background: var(--color-sky); color: var(--color-ink); font-weight: 600; }
 .studio-body em { color: var(--color-ink-3); }
+
+/* Shimmer while an image loads. layout.tsx marks each <img> data-loaded on load/error. Grey works on light and dark sections. */
+img:not([data-loaded]):not([src*=".svg"]) {
+  background: linear-gradient(100deg, rgba(127,127,127,.12) 30%, rgba(127,127,127,.24) 50%, rgba(127,127,127,.12) 70%) 0 0 / 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { img:not([data-loaded]) { animation: none; } }
