@@ -47,6 +47,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${lexend.variable} h-full antialiased`} suppressHydrationWarning /* data-ab set by the /book A/B script */>
       <head>
+        {/* Shimmer: each <img> shows a moving placeholder until it loads (see globals.css). */}
+        <script dangerouslySetInnerHTML={{ __html: `["load","error"].forEach(function(t){document.addEventListener(t,function(e){if(e.target.tagName==="IMG")e.target.setAttribute("data-loaded","")},true)})` }} />
         {/* Meta Pixel (dataset "ElevateBox"). Purchases come server-side from the Razorpay webhook. */}
         <script dangerouslySetInnerHTML={{ __html: META_PIXEL }} />
         <noscript>
