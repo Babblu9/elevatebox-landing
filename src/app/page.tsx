@@ -434,7 +434,7 @@ export default function Home() {
         <section aria-labelledby="words" className="bg-night-2 py-16 text-white lg:py-24">
           <div className={COL}>
             <h2 id="words" className="text-3xl font-semibold leading-[1.1] text-white lg:text-[44px]">In their words</h2>
-            <p className="mt-3.5 max-w-[42em] text-lg leading-relaxed text-white/70">Founders we&apos;ve built with, and leaders from the institutions where we&apos;ve trained 28,000+ students.</p>
+            <p className="mt-3.5 max-w-[42em] text-lg leading-relaxed text-white/70">Founders we&apos;ve built with, and leaders from the institutions where we&apos;ve trained 21,000+ engineers.</p>
             <div className="mt-11 grid gap-5 lg:grid-cols-2">
               {FOUNDER_QUOTES.map((q) => (
                 <figure key={q.who} className="flex flex-col justify-between gap-6 rounded-3xl bg-white p-6 text-ink lg:p-[30px]">
@@ -473,7 +473,7 @@ export default function Home() {
             <div className="mt-11 flex flex-wrap items-center gap-6 border-t border-white/15 pt-8 lg:flex-nowrap">
               <p className="shrink-0 text-[15px] text-white/75">
                 <b className="block text-[28px] font-semibold text-white">27+ institutions</b>
-                28,000+ students trained
+                21,000+ engineers trained
               </p>
               <div className="mq min-w-0 basis-full lg:basis-auto lg:flex-1">
                 <ul className="mq-t [animation-duration:30s]">
