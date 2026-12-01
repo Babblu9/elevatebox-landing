@@ -10,6 +10,26 @@ const AD_PAGES: [string, string][] = [
   ["/project-assessment", "3499"],
 ];
 
+// Website audit, 30 Nov 2026: pages that competed with a stronger page for the same search, merged
+// into it. Their text is kept in archive/2026-12-audit.
+const MERGED: [string, string][] = [
+  ["/app-development-company-telangana", "/mobile-app-development-company-hyderabad"],
+  ["/technologies/kotlin", "/technologies/android"],
+  ["/technologies/swift", "/technologies/ios"],
+  ["/technologies/figma", "/services/ui-ux-design"],
+  ["/technologies/adobe-xd", "/services/ui-ux-design"],
+  ["/technologies/photoshop", "/services/ui-ux-design"],
+  ["/locations/hyderabad", "/software-development-company-hyderabad"],
+  ["/best-ai-developers-in-hyderabad", "/ai-development-company-hyderabad"],
+  ["/services/financial-product-development", "/industries/fintech"],
+  ["/technologies/web-frameworks", "/technologies"],
+  ["/locations/dubai", "/global/app-development-company-dubai"],
+  ["/locations/uae", "/global/app-development-company-dubai"],
+  ["/locations/usa", "/global/app-development-company-usa"],
+  ["/locations/california", "/global/app-development-company-usa"],
+  ["/locations/uk", "/global/app-development-company-uk"],
+];
+
 const nextConfig: NextConfig = {
   images: { unoptimized: true },
   // /book/<tier>/form talks to the booking Worker (leads, Razorpay, admin, Meta CAPI) same-origin.
@@ -26,6 +46,7 @@ const nextConfig: NextConfig = {
   // Old price URLs (live ads, shared links) move to the neutral ones; query strings carry over.
   async redirects() {
     return [
+      ...MERGED.map(([source, destination]) => ({ source, destination, statusCode: 301 as const })),
       // Free-call static ads (Meta campaign "Free call with Charan") link here; /book/499 is the free call now.
       { source: "/book/free", destination: "/tech-consultation", permanent: false },
       // Same business listed twice (two websites); one plan stays.

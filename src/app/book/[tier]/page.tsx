@@ -75,10 +75,10 @@ const waHref = (what: string) =>
 const WA_CLASS = "mt-3 text-center text-sm font-semibold text-[#0b1a3c] underline underline-offset-4";
 
 const PHOTOS = [
-  { src: "/assets/real-vamshi-farms.jpg", alt: "Vamshi Farms app" },
-  { src: "/assets/real-8meds.jpg", alt: "8Meds app" },
-  { src: "/assets/real-medibag.jpg", alt: "MediBag app" },
-  { src: "/assets/real-oneasy.jpg", alt: "OnEasy app" },
+  { src: "/assets/real-vamshi-farms.webp", alt: "Vamshi Farms app" },
+  { src: "/assets/real-8meds.webp", alt: "8Meds app" },
+  { src: "/assets/real-medibag.webp", alt: "MediBag app" },
+  { src: "/assets/real-oneasy.webp", alt: "OnEasy app" },
 ];
 const FAN = ["z-0 -rotate-6 translate-y-4", "z-10 -rotate-2", "z-10 rotate-2 translate-y-2", "z-0 rotate-6 translate-y-5"];
 

@@ -18,6 +18,8 @@ type Country = {
   sectors: string;
   industries: string[];
   chips: string[];
+  /** Questions specific to this market (moved here from the old /locations pages). */
+  faqs?: { q: string; a: string }[];
 };
 
 const COUNTRIES: Country[] = [
@@ -33,6 +35,9 @@ const COUNTRIES: Country[] = [
     sectors: "real estate brokers, clinics, e-commerce sellers, logistics firms and fintechs",
     industries: ["real-estate", "healthcare-fitness", "ecommerce", "logistics", "fintech", "education"],
     chips: ["Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Ras Al Khaimah"],
+    faqs: [
+      { q: "Do you build in Arabic and English for the Emirates?", a: "Yes. We build bilingual Arabic and English products with right-to-left layouts, and connect local payment, identity and logistics providers for clients in Dubai, Abu Dhabi, Sharjah and the other Emirates. Documents and terms are prepared for UAE vendor onboarding." },
+    ],
   },
   {
     key: "saudi-arabia",
@@ -72,6 +77,9 @@ const COUNTRIES: Country[] = [
     sectors: "SaaS startups, healthcare companies, e-commerce brands, logistics firms and fintechs",
     industries: ["healthcare-fitness", "fintech", "ecommerce", "logistics", "education", "real-estate"],
     chips: ["New York", "San Francisco Bay Area", "Austin", "Chicago", "Seattle", "Boston"],
+    faqs: [
+      { q: "How do you work with US and California teams?", a: "Overlap hours are agreed for your time zone before the contract starts, including Pacific mornings, with weekly builds and recorded demos. We plan for CCPA and state privacy rights, Section 508 and WCAG accessibility, PCI-aware payments, and MSA, SOW and IP terms US counsel recognises." },
+    ],
   },
   {
     key: "uk",
@@ -85,6 +93,9 @@ const COUNTRIES: Country[] = [
     sectors: "fintechs, healthtech, e-commerce, property and education companies",
     industries: ["fintech", "healthcare-fitness", "ecommerce", "real-estate", "education", "logistics"],
     chips: ["London", "Manchester", "Birmingham", "Leeds", "Bristol", "Edinburgh"],
+    faqs: [
+      { q: "What UK requirements do you build for?", a: "UK GDPR lawful basis, data minimisation and subject rights, WCAG 2.2 AA accessibility, Open Banking, Faster Payments and card acquiring, and IP assignment and NDAs that UK legal teams accept, with a committed daily overlap with UK hours." },
+    ],
   },
   {
     key: "germany",
@@ -328,6 +339,7 @@ function build(s: Service, c: Country): HydPage {
     },
     faqs: [
       ...s.faqs(c),
+      ...(c.faqs ?? []),
       { q: `How do you handle the time difference with ${c.in}?`, a: c.tz },
       { q: `How do you handle data protection for clients in ${c.in}?`, a: `We design for ${c.law}. Personal data stays in ${c.hosting}, access is limited to the engineers on your project, and we sign an NDA and data processing terms before we see any data.` },
       { q: `Who do we sign the contract with?`, a: `With ElevateScale Technologies Private Limited, the Indian company that runs ElevateBox, registered in Hyderabad under CIN U62099TS2024PTC191165. Our team works from Hyderabad and works with clients in ${c.in} remotely; we do not have an office in ${c.in}.` },
@@ -360,7 +372,7 @@ export const GLOBAL_GROUPS = COUNTRIES.map((c) => ({
 }));
 /** Cluster pages (Hyderabad, Telangana, country) that link up to this pillar, for its link-down row. */
 export const clustersOf = (pillar: string) =>
-  [...HYD_PAGES, ...GLOBAL_PAGES, { h1: "AI Developers in Hyderabad", path: "/best-ai-developers-in-hyderabad", pillar: AI_PILLAR }]
+  [...HYD_PAGES, ...GLOBAL_PAGES]
     .filter((p) => p.pillar?.href === pillar)
     .map((p) => ({ label: p.h1, href: p.path }));
 export const globalPage = (slug: string) => GLOBAL_PAGES.find((p) => p.path === `/global/${slug}`);

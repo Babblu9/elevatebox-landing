@@ -107,6 +107,7 @@ export const entryDesc = (cat: Category, e: Entry) => {
 
 /** <title> for an entry: its H1 plus brand when that fits 30–60 characters, else a shorter keyword form. */
 export const entryTitle = (cat: Category, e: Entry) =>
+  e.seoTitle ??
   [
     `${e.title} | ElevateBox`,
     ...(cat.key === "locations" ? [] : [`${e.title.split(":")[0]} in Hyderabad | ElevateBox`, `${e.title.split(":")[0]} | ElevateBox`, `${e.name} in Hyderabad | ElevateBox`]),

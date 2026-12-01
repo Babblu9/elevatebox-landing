@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { COMPANY, OG_IMG } from "@/lib/content";
-import { COMPANIES, planMetaTitle, planTitle } from "@/lib/proposals";
+import { COMPANIES, planMetaTitle, planRobots, planTitle } from "@/lib/proposals";
 import { CompanyPlan } from "@/components/company-plan";
 import { Header, Footer } from "@/components/site";
 import { CtaBand } from "@/components/blocks";
@@ -26,6 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: { absolute: planMetaTitle(c) },
     description: fitDesc(desc(c)),
+    robots: planRobots(`/proposals/company/${c.slug}`),
     alternates: { canonical: `/proposals/company/${c.slug}` },
     openGraph: { images: [OG_IMG], title: planMetaTitle(c), description: fitDesc(desc(c)), type: "article" },
   };

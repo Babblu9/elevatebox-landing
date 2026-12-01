@@ -3,6 +3,7 @@
 // These businesses are NOT clients; every page says so and offers correction or removal.
 import data from "./proposals.json";
 import companies from "./companies.json";
+import { PUBLISHED_PLANS } from "./published-plans";
 import { clip, seoTitle } from "./seo";
 
 export type Proposal = {
@@ -40,6 +41,9 @@ const slugify = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/[^a
 // district, activity and registration month only. Rendered by one client page, /proposals/company?c=.
 export type Company = { slug: string; name: string; industry: string; city: string; activity: string; registered: string };
 export const COMPANIES = companies as Company[];
+/** Plans about one named business stay live by link but are noindex until published. */
+export const isPublishedPlan = (path: string) => PUBLISHED_PLANS.includes(path);
+export const planRobots = (path: string) => (isPublishedPlan(path) ? undefined : { index: false, follow: true });
 export const companyHref = (slug: string) => `/proposals/company/${slug}`;
 
 const uniq = (k: "industry" | "city") => [...new Set([...PROPOSALS, ...COMPANIES].map((p) => p[k]))].sort();

@@ -3,6 +3,8 @@ import { pageMeta } from "@/lib/seo";
 import { JsonLd, ORG, breadcrumb, ld, webPage } from "@/lib/schema";
 import Link from "next/link";
 import { CATEGORIES, JOBS, POSTS } from "@/lib/content";
+import { GLOBAL_PAGES } from "@/lib/global";
+import { HYD_PAGES } from "@/lib/hyderabad";
 import { Header, Footer } from "@/components/site";
 import { PageHero, Section } from "@/components/blocks";
 
@@ -14,6 +16,10 @@ const PAGES = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
   { label: "Portfolio", href: "/portfolio" },
+  { label: "Products", href: "/products" },
+  { label: "Courses", href: "/courses" },
+  { label: "Book a call", href: "/book" },
+  { label: "Growth plans", href: "/proposals" },
   { label: "Careers", href: "/careers" },
   { label: "Blogs", href: "/blogs" },
   { label: "Contact Us", href: "/contact" },
@@ -55,6 +61,8 @@ export default function SitemapPage() {
     PAGES.length +
     CATEGORIES.length +
     CATEGORIES.reduce((n, c) => n + c.items.length, 0) +
+    HYD_PAGES.length +
+    GLOBAL_PAGES.length +
     POSTS.length +
     JOBS.length +
     1;
@@ -87,6 +95,8 @@ export default function SitemapPage() {
                 ]}
               />
             ))}
+            <Col title="In Hyderabad" links={HYD_PAGES.map((p) => ({ label: p.h1, href: p.path }))} />
+            <Col title="Outside India" links={[{ label: "All countries", href: "/global" }, ...GLOBAL_PAGES.map((p) => ({ label: p.h1, href: p.path }))]} />
             <Col
               title="Careers"
               links={JOBS.map((j) => ({

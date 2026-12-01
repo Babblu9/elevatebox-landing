@@ -56,7 +56,7 @@ function VoiceCard() {
       <span>
         <span className="block text-xl font-semibold leading-snug text-white">India&apos;s most natural-sounding AI telecalling software</span>
         <span className="mt-1.5 block text-xs text-white/70">8 lakh calls a day · Telugu, Hindi, English</span>
-        <span className="mt-4 inline-flex items-center gap-1 rounded-full bg-live px-4 py-2 text-sm font-semibold text-white">
+        <span className="mt-4 inline-flex items-center gap-1 rounded-full bg-live px-4 py-2 text-sm font-semibold text-amber-ink">
           Try it free <span aria-hidden="true">→</span>
         </span>
       </span>
@@ -150,7 +150,7 @@ export function FloatingActions() {
       <a
         href={`https://wa.me/${COMPANY.whatsapp.replace(/\D/g, "")}`}
         aria-label="Chat on WhatsApp"
-        className="eb-float fixed bottom-6 right-6 z-40 grid size-12 place-items-center rounded-full bg-amber text-white shadow-lg transition-transform hover:scale-110"
+        className="eb-float fixed bottom-6 right-6 z-40 grid size-12 place-items-center rounded-full bg-amber text-amber-ink shadow-lg transition-transform hover:scale-110"
       >
         <WhatsAppIcon className="size-7" />
       </a>
@@ -267,8 +267,8 @@ export function Header() {
             </svg>
           </summary>
           <div className="absolute inset-x-0 top-full mt-2 max-h-[80vh] overflow-y-auto rounded-3xl border border-line bg-white p-5 shadow-[0_30px_60px_-30px_rgba(1,30,90,0.35)]">
-            <a href={VOICE_APP} className="mb-3 flex items-center justify-center gap-2 rounded-full bg-live px-5 py-3 text-sm font-semibold text-white">
-              <span aria-hidden="true" className="size-2 rounded-full bg-white" />
+            <a href={VOICE_APP} className="mb-3 flex items-center justify-center gap-2 rounded-full bg-live px-5 py-3 text-sm font-semibold text-amber-ink">
+              <span aria-hidden="true" className="size-2 rounded-full bg-amber-ink" />
               {`Try Roopa by ${COMPANY.name}`}
             </a>
             <nav className="flex flex-col gap-1" aria-label="Mobile">
@@ -329,13 +329,11 @@ const HYDERABAD = [
   { label: "Hire app developers", href: "/hire-mobile-app-developers-hyderabad" },
   { label: "Web development company", href: "/web-development-company-hyderabad" },
   { label: "Software development company", href: "/software-development-company-hyderabad" },
-  { label: "AI developers", href: "/best-ai-developers-in-hyderabad" },
   { label: "AI development company", href: "/ai-development-company-hyderabad" },
   { label: "Android app development", href: "/android-app-development-company-hyderabad" },
   { label: "iOS app development", href: "/ios-app-development-company-hyderabad" },
   { label: "Flutter app development", href: "/flutter-app-development-company-hyderabad" },
   { label: "MVP development", href: "/mvp-development-company-hyderabad" },
-  { label: "App development in Telangana", href: "/app-development-company-telangana" },
 ];
 
 export function Footer() {
@@ -439,7 +437,7 @@ export function Footer() {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pb-8 pt-5 text-sm">
-          <p>{`© ${new Date().getFullYear()} ${COMPANY.legal}. All rights reserved.`}</p>
+          <p>{`© ${new Date().getFullYear()} ${COMPANY.legal}${COMPANY.gstin ? ` · GSTIN ${COMPANY.gstin}` : ""}. All rights reserved.`}</p>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <Link className="hover:text-navy" href="/privacy-policy">Privacy Policy</Link>
             <Link className="hover:text-navy" href="/terms-and-conditions">Terms &amp; Conditions</Link>

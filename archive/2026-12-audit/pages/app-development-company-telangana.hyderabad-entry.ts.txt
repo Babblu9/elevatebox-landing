@@ -1,0 +1,56 @@
+
+  {
+    path: "/app-development-company-telangana",
+    title: "App Development Company in Telangana",
+    description:
+      "App development company in Telangana, based in Hyderabad, building apps and websites for businesses in Warangal, Karimnagar, Nizamabad, Khammam and beyond.",
+    h1: "App Development Company in Telangana",
+    sub: "Mobile apps, websites and AI for businesses across Telangana, from a Hyderabad team that speaks Telugu.",
+    intro:
+      "ElevateBox is an app and web development company in Telangana, based in Hyderabad, that builds mobile apps, websites and AI tools for businesses across the state, including Warangal, Karimnagar, Nizamabad, Khammam and Mahbubnagar, with discussions in Telugu, Hindi or English.",
+    serviceType: "Mobile app and web development",
+    areas: ["Telangana", "Hyderabad", "Warangal", "Karimnagar", "Nizamabad", "Khammam", "Mahbubnagar"],
+    services: {
+      h2: "What we build for Telangana businesses",
+      items: [
+        { t: "Mobile apps", d: "Android and iPhone apps for customers, staff and field teams.", href: "/mobile-app-development-company-hyderabad" },
+        { t: "Websites", d: "Fast, search-ready websites that bring in enquiries.", href: "/web-development-company-hyderabad" },
+        { t: "E-commerce", d: "Online stores with UPI checkout and delivery tracking.", href: "/services/ecommerce-development" },
+        { t: "Business software", d: "Billing, inventory, CRM and staff apps that replace spreadsheets.", href: "/software-development-company-hyderabad" },
+        { t: "Telugu AI calling", d: "AI phone calls that speak Telugu, Hindi and English.", href: VOICE_PILLAR.href },
+        { t: "Digital marketing", d: "Google search and Meta ads that bring in local customers.", href: "/services/digital-marketing" },
+      ],
+    },
+    why: {
+      h2: "Why Telangana businesses work with ElevateBox",
+      points: [
+        { t: "Talk in Telugu", d: "Requirement calls, demos and training in Telugu, Hindi or English, whichever your team prefers." },
+        { t: "Built for local customers", d: "Apps tested on budget Android phones and weak networks, the way users outside the city use them." },
+        { t: "380+ apps shipped", d: "Across healthcare, commerce, education and AI, by the team that quotes it." },
+        { t: "Price known before you start", d: "A ₹3,499 requirement analysis ends in a written quotation and timeline." },
+      ],
+    },
+    ai: { h2: "AI that works in Telugu", lead: "Our own product, Roopa by ElevateBox, makes AI calls in Telugu. We build the same into your app or business.", items: AI_ITEMS },
+    process: { h2: "How we work with you, wherever you are in Telangana", steps: PROCESS_APP },
+    stack: { h2: "Technology stack", groups: STACK_APP },
+    industries: { h2: "Industries we build for across Telangana", items: INDUSTRIES_APP },
+    cases: { h2: "Products we built and still run", slugs: ["vamshi-farms", "8meds", "medibag"] },
+    cost: {
+      h2: "How much does app development cost in Telangana?",
+      lead: "The cost depends on the six things below, not on your city. We quote in writing after a ₹3,499 requirement analysis.",
+      drivers: COST_DRIVERS,
+    },
+    faqs: [
+      { q: "Do you work with businesses outside Hyderabad?", a: "Yes. We work with businesses across Telangana, including Warangal, Karimnagar, Nizamabad, Khammam and Mahbubnagar, over video calls and WhatsApp, and meet in person in Hyderabad or on site when the project needs it." },
+      { q: "Can we discuss the project in Telugu?", a: "Yes. Requirement calls, demos and training can be in Telugu, Hindi or English." },
+      { q: "Can the app itself be in Telugu?", a: "Yes. We build apps and websites in Telugu and English, and AI phone calls in Telugu through our own product, Roopa by ElevateBox." },
+      { q: "How much does app development cost in Telangana?", a: "The same as in Hyderabad: it depends on the screens, integrations, backend and AI features. A ₹3,499 requirement analysis ends in a written quotation before development starts." },
+      ...SHARED_FAQS,
+    ],
+    related: [
+      { label: "Mobile app development company in Hyderabad", href: "/mobile-app-development-company-hyderabad" },
+      { label: "Web development company in Hyderabad", href: "/web-development-company-hyderabad" },
+      { label: "Software development company in Hyderabad", href: "/software-development-company-hyderabad" },
+      { label: "Telugu AI voice agents", href: "https://agents.elevatebox.in" },
+    ],
+  },

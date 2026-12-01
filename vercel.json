@@ -2,17 +2,17 @@
   "redirects": [
     {
       "source": "/voice",
-      "destination": "https://agents.elevatebox.in/",
+      "destination": "https://roopa.elevatebox.in/",
       "permanent": true
     },
     {
       "source": "/voice/:path*",
-      "destination": "https://agents.elevatebox.in/",
+      "destination": "https://roopa.elevatebox.in/",
       "permanent": true
     },
     {
       "source": "/voiceagents",
-      "destination": "https://agents.elevatebox.in/",
+      "destination": "https://roopa.elevatebox.in/",
       "permanent": true
     },
     {

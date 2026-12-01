@@ -1,0 +1,142 @@
+// Entries removed from src/lib/content.ts (services, technologies, locations).
+
+  tech("kotlin", "Kotlin", "Kotlin for Android, backend, and shared multiplatform logic.",
+    "Kotlin is our default JVM language — null safety, coroutines, and a standard library that removes a lot of defensive code. We also use Kotlin Multiplatform to share domain logic across mobile targets.",
+    [["Null-safe by design", "A whole class of runtime crashes removed by the type system."],
+     ["Structured concurrency", "Coroutines with proper cancellation and scoping instead of leaked threads."],
+     ["Kotlin Multiplatform", "Shared domain and networking code across Android and iOS."],
+     ["Server-side Kotlin", "Ktor and Spring services with the same language as your mobile team."],
+     ["Java interop", "Incremental adoption inside an existing Java codebase."],
+     ["Test-first delivery", "Coroutine-aware testing with deterministic scheduling."]]),
+
+  tech("swift", "Swift", "Dedicated Swift engineers for iOS and Apple platform work.",
+    "Hire Swift developers who can work inside your existing codebase — reviewing, refactoring, and shipping alongside your team rather than delivering a black box.",
+    [["Experienced Swift engineers", "Screened on real codebases, not whiteboard puzzles."],
+     ["Works in your repo", "Your branching model, your review standards, your CI."],
+     ["Concurrency migration", "Moving legacy completion-handler code to async/await safely."],
+     ["Architecture refactoring", "Untangling massive view controllers into testable units."],
+     ["SwiftUI adoption", "Incremental migration with UIKit interop where it makes sense."],
+     ["Knowledge transfer", "Documented decisions so your team owns the code afterwards."]]),
+
+  tech("figma", "Figma", "Figma design systems and developer-ready handoff.",
+    "Design delivered in Figma as a working system — variables, components, and auto-layout — so engineering reads specs from the file instead of asking in Slack.",
+    [["Component libraries", "Published, versioned libraries with variants and documented usage."],
+     ["Design variables", "Colour, spacing, and type tokens that map directly to code tokens."],
+     ["Auto layout throughout", "Responsive frames that show how a component behaves at any width."],
+     ["Prototype flows", "Interactive prototypes for user testing and stakeholder sign-off."],
+     ["Developer handoff", "Specs, states, and edge cases annotated in the file."],
+     ["Code Connect mapping", "Figma components linked to real code components."]]),
+
+  tech("adobe-xd", "Adobe XD", "Adobe XD design and prototyping for teams standardised on Creative Cloud.",
+    "Interface design, prototyping, and asset delivery in Adobe XD, integrated with the rest of your Creative Cloud workflow.",
+    [["Interface design", "Screens and states designed against a shared component set."],
+     ["Interactive prototypes", "Auto-animate transitions for realistic user testing."],
+     ["Creative Cloud workflow", "Assets and libraries shared with Photoshop and Illustrator work."],
+     ["Responsive resize", "Layouts verified across breakpoints before handoff."],
+     ["Developer specs", "Shared links with measurements and downloadable assets."],
+     ["Migration to Figma", "Structured conversion if you are moving tools."]]),
+
+  tech("photoshop", "Photoshop", "Photoshop production work for campaigns, catalogues, and app assets.",
+    "High-volume image production and retouching — product photography, campaign creative, and store assets — delivered in the formats and sizes each channel needs.",
+    [["Product retouching", "Consistent lighting, background, and colour across a full catalogue."],
+     ["Campaign creative", "Ad and social creative across every required size."],
+     ["App store assets", "Screenshots, feature graphics, and icons at every required resolution."],
+     ["Batch automation", "Actions and scripts for repeatable, high-volume output."],
+     ["Colour management", "Consistent output across print and screen profiles."],
+     ["Source file delivery", "Layered, named, organised files you can hand to any designer."]]),
+
+  tech("web-frameworks", "Web Frameworks", "Framework selection and architecture for long-lived web products.",
+    "Independent framework evaluation — matching the choice to your team's skills, hiring market, and support horizon rather than to what is trending this quarter.",
+    [["Objective evaluation", "A written comparison against your constraints, with a recommendation."],
+     ["Team-fit weighting", "The framework your team can staff and maintain, not the fastest benchmark."],
+     ["Support horizon", "Release cadence and LTS windows factored into the decision."],
+     ["Reference architecture", "A documented starting structure your team can extend."],
+     ["Migration strategy", "Incremental paths off a framework that is no longer serving you."],
+     ["Performance baselines", "Measured baselines so future regressions are visible."]]),
+
+  loc("dubai", "Dubai", "Dedicated delivery for Dubai-based clients, with a working day that overlaps almost entirely with GST and a contracting model that suits UAE procurement requirements.",
+    [["Near-full time-zone overlap", "IST and GST differ by 90 minutes — effectively a shared working day."],
+     ["UAE compliance awareness", "Data residency and regulatory requirements accounted for in architecture."],
+     ["Arabic and English", "Bilingual interfaces with right-to-left layout support."],
+     ["Local payment rails", "Regionally appropriate payment gateway integrations."],
+     ["On-site milestones", "Travel for kickoff and major reviews built into the engagement."],
+     ["Procurement-friendly contracting", "Documentation and terms that pass UAE vendor onboarding."]]),
+
+  loc("uae", "UAE", "Delivery across the Emirates — Dubai, Abu Dhabi, and Sharjah — with the compliance and localisation work that regional launches require.",
+    [["Emirates-wide delivery", "Teams serving clients across all seven emirates."],
+     ["Data residency", "Architecture that meets UAE data-handling expectations."],
+     ["Bilingual products", "Full Arabic and English with RTL support throughout."],
+     ["Regional integrations", "Local payment, identity, and logistics providers."],
+     ["Overlapping hours", "A shared working day with minimal scheduling friction."],
+     ["Ongoing support", "Regional-hours support coverage after launch."]]),
+
+  loc("uk", "United Kingdom", "UK client delivery with a guaranteed daily overlap window, UK GDPR compliance built into the architecture, and contracting under terms UK procurement teams recognise.",
+    [["Guaranteed overlap hours", "A committed daily window aligned to UK business hours."],
+     ["UK GDPR compliance", "Lawful basis, data minimisation, and subject rights designed in."],
+     ["Accessibility standards", "WCAG 2.2 AA as a delivery requirement."],
+     ["UK payment integrations", "Open Banking, Faster Payments, and card acquiring."],
+     ["Familiar contracting", "Terms, IP assignment, and NDAs that UK legal teams accept."],
+     ["Cost efficiency", "Senior engineering at a rate that funds a larger team."]]),
+
+  loc("california", "California", "US West Coast delivery with a committed evening-IST overlap, CCPA-aware data handling, and a delivery cadence built for startup timelines.",
+    [["Committed PT overlap", "A daily window aligned to California mornings."],
+     ["CCPA-aware architecture", "Consumer data rights supported at the data-model level."],
+     ["Startup-paced delivery", "Weekly shipping cadence with demo-able increments."],
+     ["US contracting", "Terms and IP assignment familiar to US counsel."],
+     ["Async-first communication", "Written updates and recorded demos so progress is visible off-hours."],
+     ["Extended runway", "Senior engineering capacity at a rate that stretches a seed round."]]),
+
+  loc("usa", "United States", "Nationwide US delivery with overlap windows agreed per client, and the documentation and process maturity that US enterprise procurement expects.",
+    [["Per-client overlap windows", "Coverage agreed for your time zone before the contract starts."],
+     ["Enterprise-ready process", "Documentation, security reviews, and audit responses handled."],
+     ["US payment and compliance", "PCI-aware handling and US payment provider integrations."],
+     ["Accessibility standards", "Section 508 and WCAG conformance as a deliverable."],
+     ["Familiar contracting", "MSAs, SOWs, and IP terms your legal team will recognise."],
+     ["Scalable capacity", "Team size adjusted per phase without re-contracting."]]),
+
+  {
+    ...loc("hyderabad", "Hyderabad", "Our home base. Full-team engagement, on-site workshops, and the shortest feedback loop we offer — most Hyderabad clients see us in person during discovery and at every major milestone.",
+    [["On-site collaboration", "In-person discovery, planning, and review sessions."],
+     ["Full IST overlap", "Complete working-day overlap with your team."],
+     ["Local hiring network", "Access to one of India's deepest engineering talent pools."],
+     ["Rapid team scaling", "Adding capacity measured in weeks, not quarters."],
+     ["Local contracting", "Indian entity, INR invoicing, GST compliant."],
+     ["Long-term support", "Maintenance retainers with on-site availability."]]),
+    title: "Software & App Development Company in Hyderabad",
+    tagline: "Mobile apps, web products and AI built by a Hyderabad team you can meet in person.",
+  },
+
+  {
+    slug: "financial-product-development",
+    name: "Financial Product Development",
+    title: "Financial Product Development",
+    tagline: "Money-movement systems built with reconciliation and audit as first-class features.",
+    intro:
+      "Lending, payments, and wealth products where correctness is not negotiable. Ledgers are append-only, every balance is derivable, and reconciliation runs continuously rather than at month end.",
+    bullets: b(
+      ["Double-entry ledgers", "Immutable ledger design where every balance can be reconstructed from entries."],
+      ["Payment rail integration", "UPI, cards, net banking, and payouts with idempotency and retry safety."],
+      ["KYC and onboarding", "Identity verification flows with document capture and manual review queues."],
+      ["Reconciliation", "Continuous matching against provider settlements with exception queues."],
+      ["Regulatory reporting", "Reports generated from source data, with retention and audit trails."],
+      ["Fraud controls", "Velocity rules and anomaly checks with a reviewable decision log."],
+    ),
+  },
+
+// LOCATION_META
+  hyderabad: "Software and app development company in Hyderabad: mobile apps, web products and AI from a Punjagutta team you can meet. 380+ apps shipped, code in your name.",
+
+// LOCATION_META
+  dubai: "Software and app development for Dubai clients by ElevateBox, Hyderabad: a near-shared working day with GST, Arabic and English apps, UAE-ready contracting.",
+
+// LOCATION_META
+  uae: "App and software development across the UAE by ElevateBox, Hyderabad: Dubai, Abu Dhabi and Sharjah, bilingual Arabic and English products, data residency.",
+
+// LOCATION_META
+  uk: "Software development for UK clients by ElevateBox, Hyderabad: a committed daily overlap with UK hours, UK GDPR built in, WCAG 2.2 AA, and familiar contracts.",
+
+// LOCATION_META
+  california: "Software development for California startups by ElevateBox, Hyderabad: a committed Pacific-time overlap, CCPA-aware data handling and weekly shipping.",
+
+// LOCATION_META
+  usa: "Software development for US companies by ElevateBox, Hyderabad: overlap windows agreed per client, enterprise-ready process, Section 508 and familiar MSAs.",

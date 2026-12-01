@@ -4,7 +4,7 @@ import { getStudioPaths, getStudioPosts } from "@/lib/cms";
 import { CATEGORIES, COMPANY, JOBS, POSTS } from "@/lib/content";
 import { GLOBAL_PAGES } from "@/lib/global";
 import { SHOWCASE } from "@/lib/showcase";
-import { COMPANIES, PROPOSALS, citySlug, companyHref, industrySlug, proposalCities, proposalIndustries } from "@/lib/proposals";
+import { COMPANIES, PROPOSALS, citySlug, companyHref, industrySlug, isPublishedPlan, proposalCities, proposalIndustries } from "@/lib/proposals";
 
 const base = COMPANY.site;
 
@@ -26,7 +26,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/mvp-development-company-hyderabad",
     "/ai-development-company-hyderabad",
     "/ai-voice-calling-agent-hyderabad",
-    "/app-development-company-telangana",
     "/global",
     ...GLOBAL_PAGES.map((p) => p.path),
     "/careers",
@@ -34,7 +33,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/contact",
     "/book",
     "/courses",
-    "/best-ai-developers-in-hyderabad",
     "/privacy-policy",
     "/terms-and-conditions",
     "/cancellation-and-refund",
@@ -77,8 +75,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/proposals`, priority: 0.7 },
     ...proposalIndustries().map((i) => ({ url: `${base}/proposals/industry/${industrySlug(i)}`, priority: 0.7 })),
     ...proposalCities().map((c) => ({ url: `${base}/proposals/city/${citySlug(c)}`, priority: 0.7 })),
-    ...PROPOSALS.map((p) => ({ url: `${base}/proposals/${p.slug}`, priority: 0.5 })),
-    ...COMPANIES.map((c) => ({ url: `${base}${companyHref(c.slug)}`, priority: 0.4 })),
+    // Plans about one named business are hidden from Google until listed in lib/published-plans.ts.
+    ...PROPOSALS.filter((p) => isPublishedPlan(`/proposals/${p.slug}`)).map((p) => ({ url: `${base}/proposals/${p.slug}`, priority: 0.5 })),
+    ...COMPANIES.filter((c) => isPublishedPlan(companyHref(c.slug))).map((c) => ({ url: `${base}${companyHref(c.slug)}`, priority: 0.4 })),
   ];
 
   return [...staticPages, ...categoryPages, ...posts, ...jobs, ...plans];

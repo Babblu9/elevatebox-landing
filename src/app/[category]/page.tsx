@@ -4,7 +4,7 @@ import { CATEGORIES, FAQS, getCategory } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 import { Header, Footer } from "@/components/site";
 import { JsonLd, ORG, breadcrumb, faqPage, ld } from "@/lib/schema";
-import { clustersOf } from "@/lib/global";
+import { GLOBAL_GROUPS, clustersOf } from "@/lib/global";
 import { RelatedLinks } from "@/components/hyderabad-landing";
 import { COL, EntryCards, FaqCards, FeaturedCards, Head, HeroVisual, PriceCta, RichHero, TrustStrip, WorkRow, pageImage } from "@/components/inner";
 
@@ -67,7 +67,7 @@ export default async function CategoryPage({
           </div>
         </section>
 
-        <RelatedLinks links={clustersOf(cat.base)} />
+        <RelatedLinks links={cat.key === "locations" ? [{ label: "Software development company in Hyderabad", href: "/software-development-company-hyderabad" }, ...GLOBAL_GROUPS.map((g) => ({ label: `App development in ${g.in}`, href: g.pages[2].href }))] : clustersOf(cat.base)} />
 
         <PriceCta />
       </main>

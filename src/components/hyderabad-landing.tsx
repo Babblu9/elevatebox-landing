@@ -184,7 +184,7 @@ export function HyderabadLanding({ page }: { page: HydPage }) {
                   </li>
                 ))}
               </ul>
-              <a href={VOICE_APP} className="mt-8 inline-flex items-center gap-2 rounded-full bg-live px-6 py-3 text-sm font-semibold text-white">
+              <a href={VOICE_APP} className="mt-8 inline-flex items-center gap-2 rounded-full bg-live px-6 py-3 text-sm font-semibold text-amber-ink">
                 <span aria-hidden="true" className="size-2 rounded-full bg-white" />
                 Try Roopa, our AI voice agent
               </a>
@@ -258,7 +258,7 @@ export function HyderabadLanding({ page }: { page: HydPage }) {
               <li key={p.slug} className="overflow-hidden rounded-3xl bg-white border border-line">
                 <div className="grid h-64 place-items-center overflow-hidden bg-brand-wash">
                   <Image
-                    src={`/assets/real-${p.slug}.jpg`}
+                    src={`/assets/real-${p.slug}.webp`}
                     alt={`${p.name} ${p.platforms.join(" and ")} app screens, built by ${COMPANY.name}`}
                     width={520}
                     height={1126}
@@ -407,7 +407,7 @@ export function HyderabadLanding({ page }: { page: HydPage }) {
                     : "Message us on WhatsApp or call about what you are building. When you are ready, the requirement analysis turns it into a written quotation."}
                 </p>
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                  <a href={book ?? WA} className="rounded-full bg-[#ffb020] px-6 py-3 text-center text-sm font-semibold text-white">WhatsApp us</a>
+                  <a href={book ?? WA} className="rounded-full bg-[#ffb020] px-6 py-3 text-center text-sm font-semibold text-amber-ink">WhatsApp us</a>
                   <a href={`tel:${COMPANY.phone.replace(/\s/g, "")}`} className="rounded-full border border-brand/10 px-6 py-3 text-center text-sm font-semibold text-ink">
                     {`Call ${COMPANY.phone}`}
                   </a>
@@ -419,7 +419,7 @@ export function HyderabadLanding({ page }: { page: HydPage }) {
                   <h3 className="mt-3 text-2xl font-semibold sm:text-3xl">Talk to the people who will build it</h3>
                   <p className="mt-4 text-sm leading-relaxed text-ink-2">{`We work through your requirements with you, in your time zone, and follow up with a written quotation and timeline. ${COMPANY.phone} · ${COMPANY.email}`}</p>
                   <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                    <a href={book} className="rounded-full bg-amber px-6 py-3.5 text-center text-sm font-semibold text-white transition-colors hover:bg-[#ffbf47]">Book on WhatsApp</a>
+                    <a href={book} className="rounded-full bg-amber px-6 py-3.5 text-center text-sm font-semibold text-amber-ink transition-colors hover:bg-[#ffbf47]">Book on WhatsApp</a>
                     <a href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(`Call about ${page.h1}`)}`} className="rounded-full border border-line px-6 py-3.5 text-center text-sm font-semibold text-navy hover:border-navy/40">Email us</a>
                   </div>
                 </div>
@@ -429,7 +429,7 @@ export function HyderabadLanding({ page }: { page: HydPage }) {
                   <p className="text-sm font-semibold text-navy">30-minute strategy call</p>
                   <h3 className="mt-3 text-2xl font-semibold sm:text-3xl">Get an exact quote for your app</h3>
                   <p className="mt-4 text-sm leading-relaxed text-ink-2">Cost depends on scope. On a 30-minute call we go through your app with you and follow up with a written quotation and timeline.</p>
-                  <a href={page.guide.call.href} className="mt-8 inline-block rounded-full bg-amber px-6 py-3.5 text-center text-sm font-semibold text-white transition-colors hover:bg-[#ffbf47]">{page.guide.call.label}</a>
+                  <a href={page.guide.call.href} className="mt-8 inline-block rounded-full bg-amber px-6 py-3.5 text-center text-sm font-semibold text-amber-ink transition-colors hover:bg-[#ffbf47]">{page.guide.call.label}</a>
                 </div>
               ) : (
                 <DiscoveryOffer />

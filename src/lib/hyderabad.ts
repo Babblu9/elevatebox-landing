@@ -51,7 +51,6 @@ const PILLAR_OF: Record<string, { label: string; href: string }> = {
   "/ios-app-development-company-hyderabad": APP_PILLAR,
   "/flutter-app-development-company-hyderabad": APP_PILLAR,
   "/mvp-development-company-hyderabad": APP_PILLAR,
-  "/app-development-company-telangana": APP_PILLAR,
   "/web-development-company-hyderabad": { label: "Web development services", href: "/services/web-development" },
   "/software-development-company-hyderabad": { label: "All development services", href: "/services" },
   "/ai-development-company-hyderabad": AI_PILLAR,
@@ -118,7 +117,7 @@ const SHARED_FAQS = [
 const PAGES: HydPage[] = [
   {
     path: "/mobile-app-development-company-hyderabad",
-    title: "Mobile App Development Company in Hyderabad (2026)",
+    title: "Mobile App Development Company in Hyderabad",
     description:
       "Choosing the best mobile app development company in Hyderabad? 2026 app timelines, a 10-point hiring checklist, and how ElevateBox builds your app.",
     h1: "Mobile App Development Company in Hyderabad",
@@ -200,8 +199,14 @@ const PAGES: HydPage[] = [
       ...SHARED_FAQS,
       { q: "Should I hire a freelance app developer or an app development company in Hyderabad?", a: "A freelancer suits a small, well-defined app with a short life. A company suits an app your business depends on, because design, backend, testing, launch and support need more than one person, and the work must survive anyone leaving." },
       { q: "Is ElevateBox based in Hyderabad?", a: `Yes. The team works from Hyderabad, Telangana, and meets clients across ${AREAS.slice(0, 6).join(", ")} and Secunderabad.` },
+      { q: "Do you work with businesses elsewhere in Telangana?", a: "Yes. We work with businesses across Telangana, including Warangal, Karimnagar, Nizamabad, Khammam and Mahbubnagar, over video calls and WhatsApp, and meet in person in Hyderabad or on site when the project needs it." },
+      { q: "Can the project and the app be in Telugu?", a: "Yes. Requirement calls, demos and training can be in Telugu, Hindi or English, and we build apps and websites in Telugu and English." },
     ],
     related: [
+      { label: "What mobile app development costs in India", href: "/blogs/mobile-app-development-cost-india" },
+      { label: "Flutter vs React Native", href: "/blogs/flutter-vs-react-native" },
+      { label: "App Store rejections we see most often", href: "/blogs/app-store-rejections" },
+      { label: "Mobile app security checklist", href: "/blogs/mobile-app-security-checklist" },
       { label: "Hire mobile app developers in Hyderabad", href: "/hire-mobile-app-developers-hyderabad" },
       { label: "Web development company in Hyderabad", href: "/web-development-company-hyderabad" },
       { label: "Software development company in Hyderabad", href: "/software-development-company-hyderabad" },
@@ -210,7 +215,6 @@ const PAGES: HydPage[] = [
       { label: "iOS app development company in Hyderabad", href: "/ios-app-development-company-hyderabad" },
       { label: "Flutter app development company in Hyderabad", href: "/flutter-app-development-company-hyderabad" },
       { label: "MVP development for startups", href: "/mvp-development-company-hyderabad" },
-      { label: "App development across Telangana", href: "/app-development-company-telangana" },
       { label: "AI development company in Hyderabad", href: "/ai-development-company-hyderabad" },
     ],
   },
@@ -281,6 +285,7 @@ const PAGES: HydPage[] = [
       ...SHARED_FAQS,
     ],
     related: [
+      { label: "How to choose an app development company", href: "/blogs/choosing-a-development-partner" },
       { label: "Mobile app development company in Hyderabad", href: "/mobile-app-development-company-hyderabad" },
       { label: "Resource augmentation", href: "/services/resource-augmentation" },
       { label: "Freelancer or app development company?", href: "/blogs/freelance-vs-app-development-company-hyderabad" },
@@ -434,11 +439,11 @@ const PAGES: HydPage[] = [
       { q: "Can you replace our spreadsheets with software?", a: "Yes. We map how the spreadsheets are used today, build the software around that, and migrate the existing records." },
       { q: "Can the software connect to our existing tools?", a: "Yes. We integrate with CRMs, ERPs, accounting tools, payment gateways and WhatsApp through their APIs." },
       ...SHARED_FAQS,
+      { q: "Can we meet the team in person in Hyderabad?", a: "Yes. Discovery, planning and milestone reviews can be in person at our Punjagutta office or at yours, with the full working day shared, and an Indian contract with INR invoicing and GST." },
     ],
     related: [
       { label: "Mobile app development company in Hyderabad", href: "/mobile-app-development-company-hyderabad" },
       { label: "Web development company in Hyderabad", href: "/web-development-company-hyderabad" },
-      { label: "Best AI developers in Hyderabad", href: "/best-ai-developers-in-hyderabad" },
     ],
   },
 
@@ -458,7 +463,7 @@ const PAGES: HydPage[] = [
     services: {
       h2: "Android app development services",
       items: [
-        { t: "Native Kotlin apps", d: "For apps that lean on the device: background work, Bluetooth, camera, widgets.", href: "/technologies/kotlin" },
+        { t: "Native Kotlin apps", d: "For apps that lean on the device: background work, Bluetooth, camera, widgets.", href: "/technologies/android" },
         { t: "Flutter Android apps", d: "One codebase that can ship to iPhone later without a rewrite.", href: "/technologies/flutter" },
         { t: "Play Store launch", d: "Listing, screenshots, data-safety form, staged rollout and review fixes.", href: "/technologies/android" },
         { t: "Offline and low-network mode", d: "Apps that keep working on 2G and sync when the signal returns.", href: "/services/mobile-app-development" },
@@ -514,7 +519,7 @@ const PAGES: HydPage[] = [
     services: {
       h2: "iOS app development services",
       items: [
-        { t: "Native Swift apps", d: "SwiftUI apps for iPhone and iPad that feel native to Apple users.", href: "/technologies/swift" },
+        { t: "Native Swift apps", d: "SwiftUI apps for iPhone and iPad that feel native to Apple users.", href: "/technologies/ios" },
         { t: "Flutter iOS apps", d: "One codebase for iPhone and Android, with a design that matches on both.", href: "/technologies/flutter" },
         { t: "App Store review", d: "Privacy labels, sign-in rules and review replies handled for you.", href: "/technologies/ios" },
         { t: "TestFlight betas", d: "Your team tests every sprint's build on their own iPhones.", href: "/technologies/ios" },
@@ -675,10 +680,13 @@ const PAGES: HydPage[] = [
       ...SHARED_FAQS,
     ],
     related: [
+      { label: "Writing an MVP scope that does not grow", href: "/blogs/mvp-scope-that-holds" },
+      { label: "Picking a tech stack for a startup", href: "/blogs/tech-stack-for-a-new-startup" },
+      { label: "Do you need an app?", href: "/blogs/when-not-to-build-an-app" },
+      { label: "Security work that fits a startup budget", href: "/blogs/security-basics-for-startups" },
       { label: "Software development company in Hyderabad", href: "/software-development-company-hyderabad" },
       { label: "Mobile app development company in Hyderabad", href: "/mobile-app-development-company-hyderabad" },
       { label: "Web development company in Hyderabad", href: "/web-development-company-hyderabad" },
-      { label: "Best AI developers in Hyderabad", href: "/best-ai-developers-in-hyderabad" },
     ],
   },
 
@@ -751,69 +759,15 @@ const PAGES: HydPage[] = [
       { q: "Can the AI speak Telugu?", a: "Yes. Roopa by ElevateBox makes AI phone calls in Telugu, Hindi and English, and our chat and document tools handle Telugu text too." },
       { q: "Will my data be used to train other models?", a: "No. We use model accounts in your name with training on your data switched off, and the data stays in your cloud." },
       ...SHARED_FAQS,
+      { q: "What makes an AI developer team good?", a: "Shipped products, not demos. Look for AI that is live with real users, measured against a baseline before launch, and built so your team owns the code, the data and the model accounts. Ask to see it working." },
+      { q: "Will you tell us if AI is the wrong answer?", a: "Yes. If a rule, a form or a plain integration does the job, we say so during the requirement analysis instead of building an AI feature that saves nobody time." },
     ],
     related: [
-      { label: "AI developers in Hyderabad", href: "/best-ai-developers-in-hyderabad" },
+      { label: "Adding AI to an existing product", href: "/blogs/ai-integration-existing-products" },
       { label: "How to build a tax AI for India", href: "/blogs/how-to-build-tax-ai-india" },
       { label: "Software development company in Hyderabad", href: "/software-development-company-hyderabad" },
       { label: "MVP development company in Hyderabad", href: "/mvp-development-company-hyderabad" },
       { label: "Mobile app development company in Hyderabad", href: "/mobile-app-development-company-hyderabad" },
-    ],
-  },
-
-  {
-    path: "/app-development-company-telangana",
-    title: "App Development Company in Telangana",
-    description:
-      "App development company in Telangana, based in Hyderabad, building apps and websites for businesses in Warangal, Karimnagar, Nizamabad, Khammam and beyond.",
-    h1: "App Development Company in Telangana",
-    sub: "Mobile apps, websites and AI for businesses across Telangana, from a Hyderabad team that speaks Telugu.",
-    intro:
-      "ElevateBox is an app and web development company in Telangana, based in Hyderabad, that builds mobile apps, websites and AI tools for businesses across the state, including Warangal, Karimnagar, Nizamabad, Khammam and Mahbubnagar, with discussions in Telugu, Hindi or English.",
-    serviceType: "Mobile app and web development",
-    areas: ["Telangana", "Hyderabad", "Warangal", "Karimnagar", "Nizamabad", "Khammam", "Mahbubnagar"],
-    services: {
-      h2: "What we build for Telangana businesses",
-      items: [
-        { t: "Mobile apps", d: "Android and iPhone apps for customers, staff and field teams.", href: "/mobile-app-development-company-hyderabad" },
-        { t: "Websites", d: "Fast, search-ready websites that bring in enquiries.", href: "/web-development-company-hyderabad" },
-        { t: "E-commerce", d: "Online stores with UPI checkout and delivery tracking.", href: "/services/ecommerce-development" },
-        { t: "Business software", d: "Billing, inventory, CRM and staff apps that replace spreadsheets.", href: "/software-development-company-hyderabad" },
-        { t: "Telugu AI calling", d: "AI phone calls that speak Telugu, Hindi and English.", href: VOICE_PILLAR.href },
-        { t: "Digital marketing", d: "Google search and Meta ads that bring in local customers.", href: "/services/digital-marketing" },
-      ],
-    },
-    why: {
-      h2: "Why Telangana businesses work with ElevateBox",
-      points: [
-        { t: "Talk in Telugu", d: "Requirement calls, demos and training in Telugu, Hindi or English, whichever your team prefers." },
-        { t: "Built for local customers", d: "Apps tested on budget Android phones and weak networks, the way users outside the city use them." },
-        { t: "380+ apps shipped", d: "Across healthcare, commerce, education and AI, by the team that quotes it." },
-        { t: "Price known before you start", d: "A ₹3,499 requirement analysis ends in a written quotation and timeline." },
-      ],
-    },
-    ai: { h2: "AI that works in Telugu", lead: "Our own product, Roopa by ElevateBox, makes AI calls in Telugu. We build the same into your app or business.", items: AI_ITEMS },
-    process: { h2: "How we work with you, wherever you are in Telangana", steps: PROCESS_APP },
-    stack: { h2: "Technology stack", groups: STACK_APP },
-    industries: { h2: "Industries we build for across Telangana", items: INDUSTRIES_APP },
-    cases: { h2: "Products we built and still run", slugs: ["vamshi-farms", "8meds", "medibag"] },
-    cost: {
-      h2: "How much does app development cost in Telangana?",
-      lead: "The cost depends on the six things below, not on your city. We quote in writing after a ₹3,499 requirement analysis.",
-      drivers: COST_DRIVERS,
-    },
-    faqs: [
-      { q: "Do you work with businesses outside Hyderabad?", a: "Yes. We work with businesses across Telangana, including Warangal, Karimnagar, Nizamabad, Khammam and Mahbubnagar, over video calls and WhatsApp, and meet in person in Hyderabad or on site when the project needs it." },
-      { q: "Can we discuss the project in Telugu?", a: "Yes. Requirement calls, demos and training can be in Telugu, Hindi or English." },
-      { q: "Can the app itself be in Telugu?", a: "Yes. We build apps and websites in Telugu and English, and AI phone calls in Telugu through our own product, Roopa by ElevateBox." },
-      { q: "How much does app development cost in Telangana?", a: "The same as in Hyderabad: it depends on the screens, integrations, backend and AI features. A ₹3,499 requirement analysis ends in a written quotation before development starts." },
-      ...SHARED_FAQS,
-    ],
-    related: [
-      { label: "Mobile app development company in Hyderabad", href: "/mobile-app-development-company-hyderabad" },
-      { label: "Web development company in Hyderabad", href: "/web-development-company-hyderabad" },
-      { label: "Software development company in Hyderabad", href: "/software-development-company-hyderabad" },
-      { label: "Telugu AI voice agents", href: "https://agents.elevatebox.in" },
     ],
   },
 
@@ -918,7 +872,6 @@ const PAGES: HydPage[] = [
     related: [
       { label: "Book a Roopa consultation", href: "/book/roopa" },
       { label: "AI development company in Hyderabad", href: "/ai-development-company-hyderabad" },
-      { label: "App development company in Telangana", href: "/app-development-company-telangana" },
     ],
   },
 ];

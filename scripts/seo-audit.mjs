@@ -9,11 +9,10 @@ import { join } from "node:path";
 const ROOT = ".next/server/app";
 // Explicit focus keywords where the h1 is not the keyword; every other page uses its h1 (before any ":").
 const KEYWORDS = {
-  "/": "Mobile App & AI Development Company",
+  "/": "AI Development Company in India",
   "/services": "Services",
   "/ai-solutions": "AI Solutions",
   "/ai-voice-calling-agent-hyderabad": "AI Voice Calling Agent",
-  "/best-ai-developers-in-hyderabad": "Best AI Developers in Hyderabad",
 };
 const KEY = /^(?!\/(blogs|proposals|careers)\/)(\/$|.*(hyderabad|telangana)|\/global|\/services|\/ai-solutions)/;
 
@@ -24,11 +23,11 @@ const PILLARS = {
     "/mobile-app-development-company-hyderabad", "/hire-mobile-app-developers-hyderabad",
     "/android-app-development-company-hyderabad", "/ios-app-development-company-hyderabad",
     "/flutter-app-development-company-hyderabad", "/mvp-development-company-hyderabad",
-    "/app-development-company-telangana", ...APP_GLOBAL.map((c) => `/global/app-development-company-${c}`),
+    ...APP_GLOBAL.map((c) => `/global/app-development-company-${c}`),
   ],
   "/services/web-development": ["/web-development-company-hyderabad"],
   "/services": ["/software-development-company-hyderabad"],
-  "/ai-solutions": ["/ai-development-company-hyderabad", "/best-ai-developers-in-hyderabad", "/ai-voice-calling-agent-hyderabad", ...APP_GLOBAL.map((c) => `/global/ai-development-company-${c}`)],
+  "/ai-solutions": ["/ai-development-company-hyderabad", "/ai-voice-calling-agent-hyderabad", ...APP_GLOBAL.map((c) => `/global/ai-development-company-${c}`)],
   "/ai-voice-calling-agent-hyderabad": APP_GLOBAL.map((c) => `/global/ai-voice-agent-company-${c}`),
 };
 
@@ -66,7 +65,8 @@ for (const pg of pages.filter((p) => KEY.test(p.path))) {
   if (!kw) issues.push("no focus keyword");
   if (h1s.length !== 1) issues.push(`${h1s.length} h1`);
   if (kw && !has(pg.title, kw)) issues.push("kw not in title");
-  if (kw && !has(pg.desc, kw)) issues.push("kw not in description");
+  // The home description sells the first step instead (audit, 30 Nov 2026).
+  if (kw && pg.path !== "/" && !has(pg.desc, kw)) issues.push("kw not in description");
   if (kw && h1s[0] && !has(h1s[0], kw)) issues.push("kw not in h1");
   if (!/<link rel="canonical"/.test(h)) issues.push("no canonical");
   if (!meta(h, "property", "og:title") || !meta(h, "property", "og:description")) issues.push("no OG");
