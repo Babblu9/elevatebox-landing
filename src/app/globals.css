@@ -45,7 +45,7 @@
   --color-deep: #011a4d;
   --color-sky: #eaf1ff;
   --color-amber: #ffb020;
-  --color-amber-ink: #ffffff; /* owner: text on yellow is always white */
+  --color-amber-ink: #0a1024; /* dark text on yellow: white fails the contrast check (audit, 30 Nov 2026) */
   --color-live: #ffb020; /* owner: no green anywhere; live accents are amber */
 
   --font-sans: var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
@@ -151,8 +151,14 @@ details[open] > summary .chev {
 @layer components {
 .hero-3d {
   position: relative;
-  background: #040b2e url(/assets/work-bg-blue.jpg) center / cover;
+  /* Phones: gradients instead of the 3D render, which was the slowest thing on the first screen. */
+  background: radial-gradient(38% 22% at 100% 0%, #1c4fd0, transparent), radial-gradient(45% 24% at 0% 100%, #173fae, transparent), radial-gradient(30% 14% at 8% 2%, #123593, transparent), #040b2e;
   color: #fff;
+}
+@media (min-width: 1024px) {
+  .hero-3d {
+    background: #040b2e url(/assets/work-bg-blue.webp) center / cover;
+  }
 }
 .hero-3d::before {
   content: "";

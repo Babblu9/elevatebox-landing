@@ -21,18 +21,18 @@ export function pageImage(name: string) {
 }
 
 const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
-const BGS = ["/assets/work-bg-dark.jpg", "/assets/work-bg-purple.jpg", "/assets/work-bg-green.jpg", "/assets/work-bg-blue.jpg"];
+const BGS = ["/assets/work-bg-dark.webp", "/assets/work-bg-purple.webp", "/assets/work-bg-green.webp", "/assets/work-bg-blue.webp"];
 export const bgFor = (key: string) => BGS[hash(key) % BGS.length];
 
 // Live app screens we can show. [src, name]
 const SCREENS: Record<string, [string, string]> = {
   trh: ["/assets/trh-app.webp", "TRH360"],
   autopilot: ["/assets/autopilot-app.webp", "AutoPilot"],
-  voice: ["/assets/real-voice.jpg", "Roopa by ElevateBox"],
-  vamshi: ["/assets/real-vamshi-farms.jpg", "Vamshi Farms"],
-  meds: ["/assets/real-8meds.jpg", "8Meds"],
-  medibag: ["/assets/real-medibag.jpg", "MediBag"],
-  oneasy: ["/assets/real-oneasy.jpg", "OnEasy"],
+  voice: ["/assets/real-voice.webp", "Roopa by ElevateBox"],
+  vamshi: ["/assets/real-vamshi-farms.webp", "Vamshi Farms"],
+  meds: ["/assets/real-8meds.webp", "8Meds"],
+  medibag: ["/assets/real-medibag.webp", "MediBag"],
+  oneasy: ["/assets/real-oneasy.webp", "OnEasy"],
 };
 // Topic words to the two screens that fit them best; anything else picks a pair by hash.
 const SCREEN_RULES: [RegExp, string, string][] = [
@@ -343,7 +343,7 @@ export function SidePanel({ seed, chips, img }: { seed: string; chips: string[];
             k === 0 ? "left-[5%] top-[12%]" : "right-[5%] top-[40%]"
           }`}
         >
-          <span className={`grid size-8 shrink-0 place-items-center rounded-xl ${k === 0 ? "bg-navy text-white" : "bg-amber text-white"}`}>
+          <span className={`grid size-8 shrink-0 place-items-center rounded-xl ${k === 0 ? "bg-navy text-white" : "bg-amber text-amber-ink"}`}>
             <Icon name={iconFor(c, k)} className="size-4" />
           </span>
           {c}
@@ -359,7 +359,7 @@ export function ProcessTimeline() {
     <ol className="relative grid gap-3 before:absolute before:bottom-6 before:left-[27px] before:top-6 before:w-px before:bg-white/20 sm:gap-4 lg:grid-cols-3 lg:gap-5 lg:before:hidden">
       {PROCESS_STEPS.map((s, k) => (
         <li key={s.n} className="relative flex gap-4 lg:block lg:rounded-3xl lg:bg-[#0a1740]/85 lg:p-7 lg:ring-1 lg:ring-white/10 lg:backdrop-blur">
-          <span className={`relative z-[1] grid size-14 shrink-0 place-items-center rounded-2xl text-base font-semibold text-white ring-4 ring-deep lg:ring-0 ${k === 0 || k === 6 ? "bg-amber" : "bg-navy"}`}>{s.n}</span>
+          <span className={`relative z-[1] grid size-14 shrink-0 place-items-center rounded-2xl text-base font-semibold ring-4 ring-deep lg:ring-0 ${k === 0 || k === 6 ? "bg-amber text-amber-ink" : "bg-navy text-white"}`}>{s.n}</span>
           <span className="block flex-1 rounded-2xl bg-[#0a1740]/85 p-4 ring-1 ring-white/10 backdrop-blur lg:bg-transparent lg:p-0 lg:ring-0">
             <h3 className="text-lg font-semibold text-white lg:mt-5">{s.t}</h3>
             <p className="mt-1 text-[15px] leading-relaxed text-white/70">{s.d}</p>
@@ -372,11 +372,11 @@ export function ProcessTimeline() {
 
 // Projects with a real screen, each on its own 3D render.
 const WORK: [string, string][] = [
-  ["voice", "/assets/work-bg-dark.jpg"],
-  ["vamshi-farms", "/assets/work-bg-blue.jpg"],
-  ["8meds", "/assets/work-bg-purple.jpg"],
-  ["medibag", "/assets/work-bg-green.jpg"],
-  ["oneasy", "/assets/work-bg-dark.jpg"],
+  ["voice", "/assets/work-bg-dark.webp"],
+  ["vamshi-farms", "/assets/work-bg-blue.webp"],
+  ["8meds", "/assets/work-bg-purple.webp"],
+  ["medibag", "/assets/work-bg-green.webp"],
+  ["oneasy", "/assets/work-bg-dark.webp"],
 ];
 
 /** "Work we've shipped": real app screens and names. Swipes on phones. */
@@ -408,7 +408,7 @@ export function WorkRow() {
                     <span className="mt-1.5 block text-xl font-semibold leading-tight text-white">{p.name}</span>
                   </span>
                   <Phone
-                    src={`/assets/real-${slug}.jpg`}
+                    src={`/assets/real-${slug}.webp`}
                     alt={`${p.name}, live app screen`}
                     className="absolute -bottom-24 left-1/2 w-[62%] -translate-x-1/2 rotate-[4deg] transition-transform duration-500 group-hover:-translate-y-3 group-hover:rotate-0"
                   />

@@ -14,6 +14,8 @@ export type Entry = {
   bullets: { t: string; d: string }[];
   /** Meta description override; otherwise built from tagline by entryDesc() in lib/seo.ts. */
   meta?: string;
+  /** Full <title> override; otherwise built from the H1 by entryTitle() in lib/seo.ts. */
+  seoTitle?: string;
 };
 
 export type Category = {
@@ -28,9 +30,9 @@ export type Category = {
 };
 
 /* Roopa by ElevateBox — the product app. Links point only at routes that are live there. */
-export const VOICE_APP = "https://agents.elevatebox.in";
+export const VOICE_APP = "https://roopa.elevatebox.in";
 
-/** Voice's own SEO pages on agents.elevatebox.in (all indexable), linked from this site. */
+/** Voice's own SEO pages on roopa.elevatebox.in (all indexable), linked from this site. */
 export const VOICE_SEO = {
   hyderabad: { label: "Best AI voice agent in Hyderabad", href: `${VOICE_APP}/best/ai-voice-agent-hyderabad` },
   telugu: { label: "AI voice agent in Telugu", href: `${VOICE_APP}/best/ai-voice-agent-telugu` },
@@ -67,11 +69,14 @@ const SERVICES: Entry[] = [
   {
     slug: "web-development",
     name: "Web Development",
-    title: "Web Application Development",
+    title: "Web App Development Company in India",
+    seoTitle: "Web App Development Company in India | ElevateBox",
+    meta: "Web app development company in India building fast, accessible web applications, portals and dashboards. 380+ apps shipped, code and cloud in your name.",
     tagline: "Fast, accessible web apps built on frameworks that will still be supported next year.",
     intro:
       "From marketing sites that score well on Core Web Vitals to logged-in products handling real transaction volume. We pick boring, well-supported tooling and spend the saved complexity budget on the parts users actually touch.",
     bullets: b(
+      ["Framework choice in writing", "A comparison against your team's skills, hiring market and support horizon, with a reference structure and a migration path."],
       ["Server-rendered by default", "Fast first paint and real SEO, without shipping a megabyte of JavaScript to get there."],
       ["Accessible interfaces", "Keyboard paths, focus management, and screen-reader labels treated as requirements, not polish."],
       ["API and integration work", "REST and GraphQL layers, third-party integrations, and webhook handling with retries."],
@@ -83,7 +88,9 @@ const SERVICES: Entry[] = [
   {
     slug: "ui-ux-design",
     name: "UI/UX Design",
-    title: "UI/UX Design Services",
+    title: "UI/UX Design Company in India",
+    seoTitle: "UI/UX Design Company in India | ElevateBox",
+    meta: "UI/UX design company in India: research, flows, prototypes and Figma design systems that engineers can build exactly. Every state designed before code starts.",
     tagline: "Interfaces designed around what users are trying to finish, not what the org chart looks like.",
     intro:
       "Research, flows, wireframes, and high-fidelity design delivered as a working system — tokens, components, and states — so engineering builds what was designed instead of interpreting it.",
@@ -94,12 +101,17 @@ const SERVICES: Entry[] = [
       ["Design systems and tokens", "Colour, type, spacing, and components as versioned tokens shared with code."],
       ["Every state designed", "Empty, loading, error, and permission-denied states specified — not left to the developer."],
       ["Usability testing", "Moderated sessions with recorded findings and a prioritised fix list."],
+      ["Figma systems and handoff", "Published component libraries, variables and auto layout, with specs, states and edge cases annotated and mapped to code."],
+      ["Adobe XD and migration", "Design and prototyping for teams on Creative Cloud, and a structured move from XD to Figma."],
+      ["Photoshop production", "Product retouching, campaign creative and app store assets at every required size, with layered source files."],
     ),
   },
   {
     slug: "digital-marketing",
     name: "Digital Marketing",
-    title: "Digital Marketing Services",
+    title: "Digital Marketing Agency in India",
+    seoTitle: "Digital Marketing Agency in India | ElevateBox",
+    meta: "Digital marketing agency in India: SEO, Google and Meta ads with lead and sale tracking wired up before the spend starts, run by the team that builds your site.",
     tagline: "Measurable acquisition work with the attribution wired up before the spend starts.",
     intro:
       "SEO, paid acquisition, content, and lifecycle campaigns run against a single reporting model, so you can see which channel actually produced revenue instead of which one produced the most dashboards.",
@@ -147,7 +159,9 @@ const SERVICES: Entry[] = [
   {
     slug: "shopify-development",
     name: "Shopify Development",
-    title: "Shopify Store Development",
+    title: "Shopify Development Company in India",
+    seoTitle: "Shopify Development Company in India | ElevateBox",
+    meta: "Shopify development company in India: stores set up to sell from day one, with payments and shipping that work here, and speed you can measure.",
     tagline: "Shopify stores set up to sell from day one, with payments and shipping that work in India.",
     intro:
       "Theme design, product upload, payments, shipping and the apps a growing store needs, set up so your team can run the store without calling a developer for every change.",
@@ -400,22 +414,6 @@ const SERVICES: Entry[] = [
       ["Team training", "Phishing and secure-handling training that people finish."],
     ),
   },
-  {
-    slug: "financial-product-development",
-    name: "Financial Product Development",
-    title: "Financial Product Development",
-    tagline: "Money-movement systems built with reconciliation and audit as first-class features.",
-    intro:
-      "Lending, payments, and wealth products where correctness is not negotiable. Ledgers are append-only, every balance is derivable, and reconciliation runs continuously rather than at month end.",
-    bullets: b(
-      ["Double-entry ledgers", "Immutable ledger design where every balance can be reconstructed from entries."],
-      ["Payment rail integration", "UPI, cards, net banking, and payouts with idempotency and retry safety."],
-      ["KYC and onboarding", "Identity verification flows with document capture and manual review queues."],
-      ["Reconciliation", "Continuous matching against provider settlements with exception queues."],
-      ["Regulatory reporting", "Reports generated from source data, with retention and audit trails."],
-      ["Fraud controls", "Velocity rules and anomaly checks with a reviewable decision log."],
-    ),
-  },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -461,7 +459,10 @@ const TECHNOLOGIES: Entry[] = [
      ["Background work done right", "WorkManager and foreground services that survive aggressive OEM battery policies."],
      ["Play Store compliance", "Data safety declarations, target-SDK deadlines, and policy changes tracked."],
      ["Play Console release management", "Staged rollouts, pre-launch reports, and vitals monitoring."],
-     ["Deep OS integration", "Widgets, shortcuts, notifications, and share targets built properly."]]),
+     ["Deep OS integration", "Widgets, shortcuts, notifications, and share targets built properly."],
+     ["Null-safe Kotlin and coroutines", "A whole class of crashes removed by the type system, with proper cancellation instead of leaked threads."],
+     ["Kotlin Multiplatform", "Domain and networking code shared across Android and iOS, and Ktor or Spring services in the same language."],
+     ["Java to Kotlin migration", "Incremental adoption inside an existing Java codebase, with coroutine-aware tests."]]),
   tech("ios", "iOS", "Native iOS that feels like it belongs on the platform.",
     "Swift and SwiftUI applications built to Apple's conventions, with App Store review requirements handled during development rather than discovered at submission.",
     [["Swift and SwiftUI", "Modern, concise UI code with UIKit interop where it is still needed."],
@@ -469,23 +470,10 @@ const TECHNOLOGIES: Entry[] = [
      ["Apple ecosystem features", "Widgets, App Clips, Live Activities, Sign in with Apple, and iCloud sync."],
      ["Accessibility built in", "VoiceOver, Dynamic Type, and contrast handled as a requirement."],
      ["TestFlight distribution", "Structured beta cycles with tester cohorts and feedback triage."],
-     ["Performance and battery", "Instruments profiling for launch time, memory, and energy use."]]),
-  tech("kotlin", "Kotlin", "Kotlin for Android, backend, and shared multiplatform logic.",
-    "Kotlin is our default JVM language — null safety, coroutines, and a standard library that removes a lot of defensive code. We also use Kotlin Multiplatform to share domain logic across mobile targets.",
-    [["Null-safe by design", "A whole class of runtime crashes removed by the type system."],
-     ["Structured concurrency", "Coroutines with proper cancellation and scoping instead of leaked threads."],
-     ["Kotlin Multiplatform", "Shared domain and networking code across Android and iOS."],
-     ["Server-side Kotlin", "Ktor and Spring services with the same language as your mobile team."],
-     ["Java interop", "Incremental adoption inside an existing Java codebase."],
-     ["Test-first delivery", "Coroutine-aware testing with deterministic scheduling."]]),
-  tech("swift", "Swift", "Dedicated Swift engineers for iOS and Apple platform work.",
-    "Hire Swift developers who can work inside your existing codebase — reviewing, refactoring, and shipping alongside your team rather than delivering a black box.",
-    [["Experienced Swift engineers", "Screened on real codebases, not whiteboard puzzles."],
-     ["Works in your repo", "Your branching model, your review standards, your CI."],
-     ["Concurrency migration", "Moving legacy completion-handler code to async/await safely."],
-     ["Architecture refactoring", "Untangling massive view controllers into testable units."],
-     ["SwiftUI adoption", "Incremental migration with UIKit interop where it makes sense."],
-     ["Knowledge transfer", "Documented decisions so your team owns the code afterwards."]]),
+     ["Performance and battery", "Instruments profiling for launch time, memory, and energy use."],
+     ["Swift engineers in your repo", "Screened on real codebases, working to your branching model, review standards and CI."],
+     ["Concurrency migration", "Completion-handler code moved to async/await safely."],
+     ["Architecture refactoring", "Massive view controllers untangled into testable units, with decisions documented for your team."]]),
   tech("angular", "Angular", "Angular applications for teams that want structure enforced by the framework.",
     "Angular suits large teams and long-lived enterprise applications where consistency across many contributors matters more than framework flexibility.",
     [["Opinionated structure", "A conventional layout that new contributors can navigate on day one."],
@@ -582,38 +570,6 @@ const TECHNOLOGIES: Entry[] = [
      ["Pub/Sub event pipelines", "Decoupled event streaming with replay capability."],
      ["IAM and org policy", "Project structure and permissions designed for least privilege."],
      ["Cost visibility", "Per-project billing export and query cost attribution."]]),
-  tech("figma", "Figma", "Figma design systems and developer-ready handoff.",
-    "Design delivered in Figma as a working system — variables, components, and auto-layout — so engineering reads specs from the file instead of asking in Slack.",
-    [["Component libraries", "Published, versioned libraries with variants and documented usage."],
-     ["Design variables", "Colour, spacing, and type tokens that map directly to code tokens."],
-     ["Auto layout throughout", "Responsive frames that show how a component behaves at any width."],
-     ["Prototype flows", "Interactive prototypes for user testing and stakeholder sign-off."],
-     ["Developer handoff", "Specs, states, and edge cases annotated in the file."],
-     ["Code Connect mapping", "Figma components linked to real code components."]]),
-  tech("adobe-xd", "Adobe XD", "Adobe XD design and prototyping for teams standardised on Creative Cloud.",
-    "Interface design, prototyping, and asset delivery in Adobe XD, integrated with the rest of your Creative Cloud workflow.",
-    [["Interface design", "Screens and states designed against a shared component set."],
-     ["Interactive prototypes", "Auto-animate transitions for realistic user testing."],
-     ["Creative Cloud workflow", "Assets and libraries shared with Photoshop and Illustrator work."],
-     ["Responsive resize", "Layouts verified across breakpoints before handoff."],
-     ["Developer specs", "Shared links with measurements and downloadable assets."],
-     ["Migration to Figma", "Structured conversion if you are moving tools."]]),
-  tech("photoshop", "Photoshop", "Photoshop production work for campaigns, catalogues, and app assets.",
-    "High-volume image production and retouching — product photography, campaign creative, and store assets — delivered in the formats and sizes each channel needs.",
-    [["Product retouching", "Consistent lighting, background, and colour across a full catalogue."],
-     ["Campaign creative", "Ad and social creative across every required size."],
-     ["App store assets", "Screenshots, feature graphics, and icons at every required resolution."],
-     ["Batch automation", "Actions and scripts for repeatable, high-volume output."],
-     ["Colour management", "Consistent output across print and screen profiles."],
-     ["Source file delivery", "Layered, named, organised files you can hand to any designer."]]),
-  tech("web-frameworks", "Web Frameworks", "Framework selection and architecture for long-lived web products.",
-    "Independent framework evaluation — matching the choice to your team's skills, hiring market, and support horizon rather than to what is trending this quarter.",
-    [["Objective evaluation", "A written comparison against your constraints, with a recommendation."],
-     ["Team-fit weighting", "The framework your team can staff and maintain, not the fastest benchmark."],
-     ["Support horizon", "Release cadence and LTS windows factored into the decision."],
-     ["Reference architecture", "A documented starting structure your team can extend."],
-     ["Migration strategy", "Incremental paths off a framework that is no longer serving you."],
-     ["Performance baselines", "Measured baselines so future regressions are visible."]]),
 ];
 
 /* ------------------------------------------------------------------ */
@@ -666,7 +622,10 @@ const INDUSTRIES: Entry[] = [
      ["KYC and onboarding", "Document capture, verification, and manual review queues."],
      ["Risk and fraud controls", "Velocity limits and anomaly detection with a reviewable decision log."],
      ["Statements and reporting", "Customer statements and regulatory reports from the same source data."],
-     ["Security posture", "Encryption, secret management, and penetration testing before launch."]]),
+     ["Security posture", "Encryption, secret management, and penetration testing before launch."],
+     ["Double-entry ledgers", "Immutable ledgers for lending, payments and wealth products, where every balance can be reconstructed from entries."],
+     ["Continuous reconciliation", "Matching against provider settlements through the day, with exception queues, not at month end."],
+     ["Payouts and audit trails", "UPI, card, net banking and payout rails with retry safety, and reports kept with their source data."]]),
   ind("ecommerce", "E-commerce", "Shopping apps built for conversion and for the warehouse behind it.",
     "Consumer commerce experiences with catalogue, checkout, and fulfilment designed together — because a great checkout that cannot promise a delivery date does not convert twice.",
     [["Search and discovery", "Faceted search and recommendations that work at a large SKU count."],
@@ -933,7 +892,9 @@ const AI_SOLUTIONS: Entry[] = [
   {
     slug: "ai-agents-and-automation",
     name: "AI Agents & Automation",
-    title: "AI Agents & Workflow Automation",
+    title: "AI Agent Development Company in India",
+    seoTitle: "AI Agent Development Company in India | ElevateBox",
+    meta: "AI agent development company in India: agents that work inside your tools with set permissions, human approval and a full log. 3,000+ processes automated.",
     tagline: "Agents with bounded scope, tool permissions, and an audit trail.",
     intro:
       "Agentic systems that take real actions inside your tools — with explicit permission boundaries, human approval on consequential steps, and a full log of what the agent did and why.",
@@ -994,38 +955,6 @@ const loc = (slug: string, name: string, intro: string, bl: [string, string][]):
 });
 
 const LOCATIONS: Entry[] = [
-  {
-    ...loc("hyderabad", "Hyderabad", "Our home base. Full-team engagement, on-site workshops, and the shortest feedback loop we offer — most Hyderabad clients see us in person during discovery and at every major milestone.",
-    [["On-site collaboration", "In-person discovery, planning, and review sessions."],
-     ["Full IST overlap", "Complete working-day overlap with your team."],
-     ["Local hiring network", "Access to one of India's deepest engineering talent pools."],
-     ["Rapid team scaling", "Adding capacity measured in weeks, not quarters."],
-     ["Local contracting", "Indian entity, INR invoicing, GST compliant."],
-     ["Long-term support", "Maintenance retainers with on-site availability."]]),
-    title: "Software & App Development Company in Hyderabad",
-    tagline: "Mobile apps, web products and AI built by a Hyderabad team you can meet in person.",
-  },
-  loc("dubai", "Dubai", "Dedicated delivery for Dubai-based clients, with a working day that overlaps almost entirely with GST and a contracting model that suits UAE procurement requirements.",
-    [["Near-full time-zone overlap", "IST and GST differ by 90 minutes — effectively a shared working day."],
-     ["UAE compliance awareness", "Data residency and regulatory requirements accounted for in architecture."],
-     ["Arabic and English", "Bilingual interfaces with right-to-left layout support."],
-     ["Local payment rails", "Regionally appropriate payment gateway integrations."],
-     ["On-site milestones", "Travel for kickoff and major reviews built into the engagement."],
-     ["Procurement-friendly contracting", "Documentation and terms that pass UAE vendor onboarding."]]),
-  loc("uae", "UAE", "Delivery across the Emirates — Dubai, Abu Dhabi, and Sharjah — with the compliance and localisation work that regional launches require.",
-    [["Emirates-wide delivery", "Teams serving clients across all seven emirates."],
-     ["Data residency", "Architecture that meets UAE data-handling expectations."],
-     ["Bilingual products", "Full Arabic and English with RTL support throughout."],
-     ["Regional integrations", "Local payment, identity, and logistics providers."],
-     ["Overlapping hours", "A shared working day with minimal scheduling friction."],
-     ["Ongoing support", "Regional-hours support coverage after launch."]]),
-  loc("uk", "United Kingdom", "UK client delivery with a guaranteed daily overlap window, UK GDPR compliance built into the architecture, and contracting under terms UK procurement teams recognise.",
-    [["Guaranteed overlap hours", "A committed daily window aligned to UK business hours."],
-     ["UK GDPR compliance", "Lawful basis, data minimisation, and subject rights designed in."],
-     ["Accessibility standards", "WCAG 2.2 AA as a delivery requirement."],
-     ["UK payment integrations", "Open Banking, Faster Payments, and card acquiring."],
-     ["Familiar contracting", "Terms, IP assignment, and NDAs that UK legal teams accept."],
-     ["Cost efficiency", "Senior engineering at a rate that funds a larger team."]]),
   loc("europe", "Europe", "Delivery for European clients with GDPR, EU data residency, and multi-language requirements handled as architecture rather than afterthought.",
     [["GDPR by design", "Consent, retention, deletion, and portability built into the data model."],
      ["EU data residency", "Hosting and processing within EU regions where required."],
@@ -1040,32 +969,12 @@ const LOCATIONS: Entry[] = [
      ["GDPR compliance", "EU data protection requirements built into the architecture."],
      ["CET overlap window", "A committed daily overlap with Italian business hours."],
      ["Regional integrations", "Local logistics and identity providers."]]),
-  loc("california", "California", "US West Coast delivery with a committed evening-IST overlap, CCPA-aware data handling, and a delivery cadence built for startup timelines.",
-    [["Committed PT overlap", "A daily window aligned to California mornings."],
-     ["CCPA-aware architecture", "Consumer data rights supported at the data-model level."],
-     ["Startup-paced delivery", "Weekly shipping cadence with demo-able increments."],
-     ["US contracting", "Terms and IP assignment familiar to US counsel."],
-     ["Async-first communication", "Written updates and recorded demos so progress is visible off-hours."],
-     ["Extended runway", "Senior engineering capacity at a rate that stretches a seed round."]]),
-  loc("usa", "United States", "Nationwide US delivery with overlap windows agreed per client, and the documentation and process maturity that US enterprise procurement expects.",
-    [["Per-client overlap windows", "Coverage agreed for your time zone before the contract starts."],
-     ["Enterprise-ready process", "Documentation, security reviews, and audit responses handled."],
-     ["US payment and compliance", "PCI-aware handling and US payment provider integrations."],
-     ["Accessibility standards", "Section 508 and WCAG conformance as a deliverable."],
-     ["Familiar contracting", "MSAs, SOWs, and IP terms your legal team will recognise."],
-     ["Scalable capacity", "Team size adjusted per phase without re-contracting."]]),
 ];
 
 /* Location taglines share one template, so their meta descriptions are written by hand. */
 const LOCATION_META: Record<string, string> = {
-  hyderabad: "Software and app development company in Hyderabad: mobile apps, web products and AI from a Punjagutta team you can meet. 380+ apps shipped, code in your name.",
-  dubai: "Software and app development for Dubai clients by ElevateBox, Hyderabad: a near-shared working day with GST, Arabic and English apps, UAE-ready contracting.",
-  uae: "App and software development across the UAE by ElevateBox, Hyderabad: Dubai, Abu Dhabi and Sharjah, bilingual Arabic and English products, data residency.",
-  uk: "Software development for UK clients by ElevateBox, Hyderabad: a committed daily overlap with UK hours, UK GDPR built in, WCAG 2.2 AA, and familiar contracts.",
   europe: "Software development for European clients by ElevateBox, Hyderabad: GDPR by design, EU data residency, multi-language delivery and a committed CET overlap.",
   italy: "Software and app development for Italian businesses by ElevateBox, Hyderabad: Italian localisation, e-invoicing awareness, GDPR and a CET overlap window.",
-  california: "Software development for California startups by ElevateBox, Hyderabad: a committed Pacific-time overlap, CCPA-aware data handling and weekly shipping.",
-  usa: "Software development for US companies by ElevateBox, Hyderabad: overlap windows agreed per client, enterprise-ready process, Section 508 and familiar MSAs.",
 };
 
 /* ------------------------------------------------------------------ */
@@ -2000,7 +1909,7 @@ export const CONSULTS: Consult[] = [
       "A demo call set up with your own business details",
       "Your monthly cost at your call volume",
     ],
-    photos: [{ src: "/assets/real-voice.jpg", alt: "Roopa by ElevateBox" }],
+    photos: [{ src: "/assets/real-voice.webp", alt: "Roopa by ElevateBox" }],
     caption: "Roopa by ElevateBox: AI telecaller in Telugu, Hindi and English",
     objections: [
       { t: "Will it sound like a robot?", d: "Hear for yourself. On the call Roopa phones you with your own business details, in Telugu, Hindi or English, before you decide anything." },

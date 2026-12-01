@@ -8,7 +8,7 @@ export default {
       return Response.redirect(url.toString(), 308);
     }
     if (/^\/voice(agents)?(\/|$)/.test(url.pathname)) {
-      return Response.redirect("https://agents.elevatebox.in/", 308);
+      return Response.redirect("https://roopa.elevatebox.in/", 308);
     }
     if (/^\/digitalmarketing\/?$/.test(url.pathname)) {
       return Response.redirect(`${url.origin}/services/digital-marketing`, 308);

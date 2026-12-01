@@ -14,13 +14,15 @@ import {
   VOICE_APP,
   serviceIcon,
 } from "@/lib/content";
+import { preload } from "react-dom";
+import { GLOBAL_GROUPS } from "@/lib/global";
 import { Header, Footer, PillCta } from "@/components/site";
 import { DiscoveryOffer, Faq } from "@/components/blocks";
 import { VoiceVideos } from "@/components/voice-videos";
 import { CountUp } from "@/components/count-up";
 import { JsonLd, ORG, faqPage, ld } from "@/lib/schema";
 
-export const metadata: Metadata = pageMeta("Mobile App & AI Development Company | ElevateBox", "Mobile app and AI development company from Hyderabad, building for India, the Middle East, US, UK and Europe. 380+ apps shipped, code in your name.", "/");
+export const metadata: Metadata = pageMeta("App & AI Development Company in India: 380+ Apps Shipped", "Start with a ₹3,499 requirement analysis, then see working releases every two weeks. 380+ apps shipped for clients in India, the Gulf, US, UK and Europe.", "/");
 
 const COL = "mx-auto w-[min(1216px,100%-32px)]";
 const WA = `https://wa.me/${COMPANY.whatsapp.replace(/\D/g, "")}`;
@@ -37,7 +39,7 @@ const VOICE_STATS = [
   { v: "8 lakh", l: "Calls a day, at scale" },
   { v: "Seconds", l: "From a new lead to a call" },
   { v: "3", l: "Languages: Telugu, Hindi, English" },
-  { v: "10 min", l: "Free when you sign up" },
+  { v: "₹50", l: "Of free calls when you sign up, no card needed" },
 ];
 
 
@@ -68,10 +70,10 @@ const COMPARE: [string, string, string, string][] = [
 
 // The work grid: a 3D render behind each card, the live app screen in front.
 const WORK = [
-  { slug: "voice", bg: "/assets/work-bg-dark.jpg", span: "md:col-span-4 md:row-span-2" },
-  { slug: "vamshi-farms", bg: "/assets/work-bg-blue.jpg", span: "md:col-span-2" },
-  { slug: "8meds", bg: "/assets/work-bg-purple.jpg", span: "md:col-span-2" },
-  { slug: "medibag", bg: "/assets/work-bg-green.jpg", span: "md:col-span-3" },
+  { slug: "voice", bg: "/assets/work-bg-dark.webp", span: "md:col-span-4 md:row-span-2" },
+  { slug: "vamshi-farms", bg: "/assets/work-bg-blue.webp", span: "md:col-span-2" },
+  { slug: "8meds", bg: "/assets/work-bg-purple.webp", span: "md:col-span-2" },
+  { slug: "medibag", bg: "/assets/work-bg-green.webp", span: "md:col-span-3" },
   { slug: "oneasy", bg: "", span: "md:col-span-3" },
 ];
 
@@ -79,7 +81,7 @@ const WORK = [
 function Phone({ slug, name, className = "" }: { slug: string; name: string; className?: string }) {
   return (
     <span className={`block rounded-[2rem] bg-[#0b0b0c] p-[5px] shadow-2xl shadow-black/40 ring-1 ring-white/15 ${className}`}>
-      <Image src={`/assets/real-${slug}.jpg`} alt={`${name}, live app screen`} width={520} height={1126} className="block w-full rounded-[1.65rem]" />
+      <Image src={`/assets/real-${slug}.webp`} alt={`${name}, live app screen`} width={520} height={1126} className="block w-full rounded-[1.65rem]" />
     </span>
   );
 }
@@ -112,11 +114,11 @@ function Heading({ id, eyebrow, title, lead, dark, action }: { id: string; eyebr
 
 // The hero fan: five live app screens, TRH360 in the middle with the green ring.
 const FAN = [
-  { src: "/assets/real-medibag.jpg", cls: "left-0 rotate-[-14deg] translate-y-[60px]" },
-  { src: "/assets/real-vamshi-farms.jpg", cls: "left-[110px] rotate-[-7deg] translate-y-[10px] lg:left-[200px]" },
-  { src: "/assets/trh-app.webp", cls: "left-[230px] z-[2] !w-[140px] -translate-y-[30px] !shadow-[0_0_0_3px_#ffb020,0_50px_90px_-30px_rgba(0,0,0,0.7)] lg:left-[440px] lg:!w-[240px]", centre: true },
-  { src: "/assets/real-oneasy.jpg", cls: "right-[110px] rotate-[7deg] translate-y-[10px] lg:right-[200px]" },
-  { src: "/assets/autopilot-app.webp", cls: "right-0 rotate-[14deg] translate-y-[60px]" },
+  { src: "/assets/fan-medibag.webp", cls: "left-0 rotate-[-14deg] translate-y-[60px]" },
+  { src: "/assets/fan-vamshi-farms.webp", cls: "left-[110px] rotate-[-7deg] translate-y-[10px] lg:left-[200px]" },
+  { src: "/assets/fan-trh-app.webp", cls: "left-[230px] z-[2] !w-[140px] -translate-y-[30px] !shadow-[0_0_0_3px_#ffb020,0_50px_90px_-30px_rgba(0,0,0,0.7)] lg:left-[440px] lg:!w-[240px]", centre: true },
+  { src: "/assets/fan-oneasy.webp", cls: "right-[110px] rotate-[7deg] translate-y-[10px] lg:right-[200px]" },
+  { src: "/assets/fan-autopilot-app.webp", cls: "right-0 rotate-[14deg] translate-y-[60px]" },
 ];
 
 // Client logos for the two marquee rows: [file in /assets/clients, name, height at 320 wide].
@@ -133,7 +135,7 @@ function LogoRow({ logos, reverse, className = "" }: { logos: [string, string, n
         {[0, 1].flatMap((n) =>
           logos.map(([src, alt, h]) => (
             <li key={`${src}-${n}`} aria-hidden={n > 0 || undefined} className="grid h-[76px] w-[150px] shrink-0 place-items-center rounded-2xl border border-line bg-white px-[22px] py-3.5 lg:h-24 lg:w-[200px]">
-              <Image src={`/assets/clients/${src}.png`} alt={n > 0 ? "" : alt} width={320} height={h} className="max-h-[52px] w-auto max-w-full object-contain" />
+              <Image src={`/assets/clients/${src}.webp`} alt={n > 0 ? "" : alt} width={320} height={h} className="max-h-[52px] w-auto max-w-full object-contain" />
             </li>
           )),
         )}
@@ -145,7 +147,7 @@ function LogoRow({ logos, reverse, className = "" }: { logos: [string, string, n
 const CASES = [
   {
     name: "TRH360",
-    logo: "/assets/clients/hi-trh360.png",
+    logo: "/assets/clients/hi-trh360.webp",
     lh: 88,
     tag: "Healthcare",
     h: "A complete digital hospital in one app",
@@ -154,7 +156,7 @@ const CASES = [
   },
   {
     name: "OnEasy",
-    logo: "/assets/clients/oneasy.png",
+    logo: "/assets/clients/oneasy.webp",
     lh: 93,
     tag: "Professional services",
     h: "A CA practice, rebuilt as a platform",
@@ -193,9 +195,9 @@ const FOUNDER_CREDS = [
 ];
 
 const QUOTES = [
-  { q: "ElevateBox isn't just another trainer: it's an ecosystem partner. They set up hands-on innovation labs, curated coding fellowships and industry linkages that made our students startup-ready.", who: "Dr. Madhu Mutyam", role: "HoD, Computer Science, IIT Madras", logo: "/assets/edu/iitm.png" },
-  { q: "ElevateBox has helped us reimagine what engineering education can look like when creativity meets structured mentorship.", who: "Prof. Ajit Kumar Chaturvedi", role: "Vice-Chancellor, BHU", logo: "/assets/edu/edu-bhu.png" },
-  { q: "ElevateBox workshops helped me evolve from a traditional instructor to an innovation facilitator.", who: "Dr. Neha Agarwal", role: "Associate Professor, IIT Delhi", logo: "/assets/edu/edu-iitd.png" },
+  { q: "ElevateBox isn't just another trainer: it's an ecosystem partner. They set up hands-on innovation labs, curated coding fellowships and industry linkages that made our students startup-ready.", who: "Dr. Madhu Mutyam", role: "HoD, Computer Science, IIT Madras", logo: "/assets/edu/iitm.webp" },
+  { q: "ElevateBox has helped us reimagine what engineering education can look like when creativity meets structured mentorship.", who: "Prof. Ajit Kumar Chaturvedi", role: "Vice-Chancellor, BHU", logo: "/assets/edu/edu-bhu.webp" },
+  { q: "ElevateBox workshops helped me evolve from a traditional instructor to an innovation facilitator.", who: "Dr. Neha Agarwal", role: "Associate Professor, IIT Delhi", logo: "/assets/edu/edu-iitd.webp" },
 ];
 
 const EDU: [string, string][] = [
@@ -207,6 +209,8 @@ const SERVICES = CATEGORIES.find((c) => c.key === "services")!;
 const LOCATIONS = CATEGORIES.find((c) => c.key === "locations")!;
 
 export default function Home() {
+  // The hero backdrop is a CSS background, so the browser finds it late without this. Wide screens only.
+  preload("/assets/work-bg-blue.webp", { as: "image", media: "(min-width: 1024px)" } as Parameters<typeof preload>[1]);
   const project = (slug: string) => PROJECTS.find((p) => p.slug === slug)!;
   const voice = project("voice");
   return (
@@ -221,15 +225,15 @@ export default function Home() {
         {/* ── Hero: the 3D band, headline and the fan of live app screens ── */}
         <section className="hero-3d flex flex-col items-center overflow-hidden px-4 pt-6 text-center sm:block sm:pt-12 lg:h-[740px] lg:pt-[64px]">
           <a href={VOICE_APP} className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/20 bg-white/10 py-1 pl-1 pr-3 text-left text-xs text-white sm:gap-2.5 sm:py-1.5 sm:pl-1.5 sm:pr-4 sm:text-sm">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-live px-2.5 py-1 text-[11px] font-bold text-white">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-white" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-live px-2.5 py-1 text-[11px] font-bold text-amber-ink">
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-amber-ink" />
               NEW
             </span>
             <span className="sm:hidden">AI calls leads in Telugu, Hindi, English</span>
             <span className="hidden sm:inline">Voice AI calls your leads in Telugu, Hindi and English</span>
           </a>
           <h1 className="order-1 mx-auto mt-5 max-w-3xl text-sm font-medium sm:order-none sm:mt-6 sm:text-base text-electric-2 sm:text-lg">
-            Mobile App &amp; AI Development Company in <span className="text-white">Hyderabad</span>
+            App &amp; AI Development Company in <span className="text-white">India</span>
           </h1>
           <p className="mx-auto mt-5 max-w-[15ch] text-[36px] sm:mt-3 font-[700] leading-[1.04] sm:text-[40px] tracking-[-0.03em] text-white lg:text-[68px]">
             We build apps people <span className="text-gradient">actually use</span>
@@ -256,11 +260,23 @@ export default function Home() {
         <section aria-label="About ElevateBox" className="border-b border-line bg-white py-12 lg:py-16">
           <p className={`${COL} max-w-4xl text-center text-xl leading-relaxed text-ink-2 lg:text-2xl`}>
             We&apos;re a{" "}
-            <Link href="/mobile-app-development-company-hyderabad" className="font-semibold text-navy underline decoration-navy/30 underline-offset-4 hover:decoration-navy">
-              mobile app development company in Hyderabad
+            <Link href="/services/mobile-app-development" className="font-semibold text-navy underline decoration-navy/30 underline-offset-4 hover:decoration-navy">
+              mobile app
             </Link>
-            , taking startups and growing businesses from idea to a product people use: design, engineering, launch, and
-            the maintenance afterwards.
+            ,{" "}
+            <Link href="/services/web-development" className="font-semibold text-navy underline decoration-navy/30 underline-offset-4 hover:decoration-navy">
+              web
+            </Link>{" "}
+            and{" "}
+            <Link href="/ai-solutions" className="font-semibold text-navy underline decoration-navy/30 underline-offset-4 hover:decoration-navy">
+              AI development company in India
+            </Link>
+            . Start with a ₹3,499 requirement analysis, see working releases every two weeks, and own the code. We work
+            from{" "}
+            <Link href="/mobile-app-development-company-hyderabad" className="font-semibold text-navy underline decoration-navy/30 underline-offset-4 hover:decoration-navy">
+              Hyderabad
+            </Link>
+            .
           </p>
         </section>
 
@@ -317,15 +333,15 @@ export default function Home() {
                   India&apos;s most natural-sounding <span className="text-gradient">AI telecalling software</span>
                 </h2>
                 <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
-                  An AI phone employee for your business. Describe the job in plain words; it calls every new lead within
+                  Looking for the best AI voice agent in India for your business? Roopa is an AI phone employee. Describe the job in plain words; it calls every new lead within
                   seconds, talks naturally in Telugu, Hindi or English, writes down what was said, and books the next step.
                 </p>
                 <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
                   <a
                     href={VOICE_APP}
-                    className="flex items-center justify-center gap-2 rounded-full bg-[#ffb020] px-8 py-4 text-base font-semibold text-white transition-colors hover:bg-[#e89a0c]"
+                    className="flex items-center justify-center gap-2 rounded-full bg-amber px-8 py-4 text-base font-semibold text-amber-ink transition-colors hover:bg-[#e89a0c]"
                   >
-                    <span aria-hidden="true" className="size-2 animate-pulse rounded-full bg-white" />
+                    <span aria-hidden="true" className="size-2 animate-pulse rounded-full bg-amber-ink" />
                     Get a free demo call
                   </a>
                   <a href={VOICE_APP} className="rounded-full border border-white/15 px-8 py-4 text-center text-base font-semibold text-white transition-colors hover:border-white/40 hover:bg-white/5">
@@ -395,7 +411,7 @@ export default function Home() {
         <section aria-labelledby="founder" className="py-16 lg:py-24">
           <div className={`${COL} grid items-center gap-7 lg:grid-cols-[380px_1fr] lg:gap-14`}>
             <figure className="overflow-hidden rounded-3xl bg-[#7E1F2C]">
-              <Image src="/assets/founder.jpg" alt="Sai Charan L" width={680} height={850} className="w-full" />
+              <Image src="/assets/founder.webp" alt="Sai Charan L" width={680} height={850} className="w-full" />
               <figcaption className="px-[22px] pb-5 pt-4 text-white">
                 <b className="block text-xl font-semibold">Sai Charan L</b>
                 <small className="text-sm text-white/75">{`Founder, ${COMPANY.name}, Hyderabad`}</small>
@@ -480,7 +496,7 @@ export default function Home() {
                   {[0, 1].flatMap((n) =>
                     EDU.map(([src, alt]) => (
                       <li key={`${src}-${n}`} aria-hidden={n > 0 || undefined} className="grid size-[58px] shrink-0 place-items-center rounded-[14px] bg-white">
-                        <Image src={`/assets/edu/${src}.png`} alt={n > 0 ? "" : alt} width={128} height={128} className="max-h-11 max-w-11 object-contain" />
+                        <Image src={`/assets/edu/${src}.webp`} alt={n > 0 ? "" : alt} width={128} height={128} className="max-h-11 max-w-11 object-contain" />
                       </li>
                     )),
                   )}
@@ -549,7 +565,7 @@ export default function Home() {
               id="services"
               eyebrow="Services"
               title="Everything a product needs, under one roof"
-              lead={SERVICES.blurb}
+              lead="Design, build, launch and the maintenance afterwards, from a mobile app and web application development company in India."
               action={
                 <Link href={SERVICES.base} className="shrink-0 text-sm font-semibold text-ink underline-offset-4 hover:underline">
                   {`All ${SERVICES.items.length} services →`}
@@ -623,7 +639,7 @@ export default function Home() {
         {/* ── Comparison ── */}
         <section aria-labelledby="different" className="bg-canvas">
           <div className={`${COL} py-14 sm:py-20 lg:py-28`}>
-            <Heading id="different" eyebrow="The comparison" title="The same build, three ways to get it done" />
+            <Heading id="different" eyebrow="The comparison" title="The same build, three ways to get it done" lead="Deciding whether to hire developers for your startup in India, or have a team build it? Here is how the three routes compare." />
             <ul className="mt-10 space-y-3 md:hidden">
               {COMPARE.map(([k, us, hire, agency]) => (
                 <li key={k} className="rounded-2xl bg-white p-5 ring-1 ring-black/[0.07]">
@@ -732,9 +748,9 @@ export default function Home() {
               everything we build is handed over so your own team can run it.
             </p>
             <ul className="-mx-5 mt-8 flex gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
-              {LOCATIONS.items.map((l) => (
-                <li key={l.slug}>
-                  <Link href={`${LOCATIONS.base}/${l.slug}`} className="block whitespace-nowrap rounded-full border border-line px-3.5 py-1.5 text-xs text-ink-2 hover:border-ink">
+              {[...GLOBAL_GROUPS.map((g) => ({ key: g.in, href: g.pages[2].href, name: g.in })), ...LOCATIONS.items.map((l) => ({ key: l.slug, href: `${LOCATIONS.base}/${l.slug}`, name: l.name }))].map((l) => (
+                <li key={l.key}>
+                  <Link href={l.href} className="block whitespace-nowrap rounded-full border border-line px-3.5 py-1.5 text-xs text-ink-2 hover:border-ink">
                     {`App development in ${l.name}`}
                   </Link>
                 </li>

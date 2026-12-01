@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { COMPANY, OG_IMG } from "@/lib/content";
-import { PROPOSALS, citySlug, getProposal, industrySlug, planMetaTitle, planTitle } from "@/lib/proposals";
+import { PROPOSALS, citySlug, getProposal, industrySlug, planMetaTitle, planRobots, planTitle } from "@/lib/proposals";
 import { cityTier, plan } from "@/lib/growth";
 import { GrowthPlan, range } from "@/components/growth-plan";
 import { Header, Footer } from "@/components/site";
@@ -31,6 +31,7 @@ export async function generateMetadata({
   return {
     title: { absolute: planMetaTitle(p) },
     description: fitDesc(desc(p)),
+    robots: planRobots(`/proposals/${p.slug}`),
     alternates: { canonical: `/proposals/${p.slug}` },
     openGraph: { images: [OG_IMG], title: planMetaTitle(p), description: fitDesc(desc(p)), type: "article", publishedTime: p.date },
   };
