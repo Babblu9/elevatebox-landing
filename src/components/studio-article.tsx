@@ -20,7 +20,8 @@ export function studioMetadata(p: CmsPost | CmsPage, path: string): Metadata {
     title: { absolute: seoTitle(p.title) },
     description: fitDesc(p.description),
     alternates: { canonical: path },
-    openGraph: { images: [image], title: seoTitle(p.title), description: fitDesc(p.description), type: "article", publishedTime: p.publishedAt ?? undefined },
+    openGraph: { images: [image], title: seoTitle(p.title), description: fitDesc(p.description), url: path, siteName: "ElevateBox", type: "article", publishedTime: p.publishedAt ?? undefined, modifiedTime: p.updatedAt ?? undefined },
+    twitter: { card: "summary_large_image", title: seoTitle(p.title), description: fitDesc(p.description), images: [image] },
     robots: page?.noindex ? { index: false, follow: false } : undefined,
     other: page ? { "studio-page": page.id } : undefined,
   };
@@ -64,7 +65,8 @@ export function StudioArticle({ p, path, crumbs }: { p: CmsPost | CmsPage; path:
           meta={
             p.publishedAt ? (
               <Byline>
-                {fmt(p.publishedAt)} · {p.readingTimeMinutes} min read
+                {fmt(p.publishedAt)}
+                {p.updatedAt && fmt(p.updatedAt) !== fmt(p.publishedAt) ? ` · Updated ${fmt(p.updatedAt)}` : ""} · {p.readingTimeMinutes} min read
               </Byline>
             ) : undefined
           }

@@ -1,6 +1,6 @@
 // JSON-LD builders. Facts come from COMPANY only, so schema, llms.txt and the
 // pages never disagree. No ratings or counts until real ones exist.
-import { COMPANY, OG_IMG } from "@/lib/content";
+import { COMPANY, DISCOVERY, OG_IMG } from "@/lib/content";
 import { FOUNDER_BIO, LINKS, PROFILE } from "@/lib/profile";
 
 const url = (p = "") => `${COMPANY.site}${p}`;
@@ -11,7 +11,7 @@ export const FOUNDER = {
   "@id": url("/#founder"),
   name: FOUNDER_BIO.name,
   jobTitle: "Founder & CEO",
-  url: LINKS.linkedinFounder,
+  url: url("/about#founder"),
   image: url("/assets/founder.jpg"),
   worksFor: { "@id": url("/#org") },
   knowsAbout: ["AI agents", "AI voice calling", "Competitive programming", "Product management", "Software engineering"],
@@ -90,6 +90,8 @@ export const service = (name: string, description: string, path: string, service
   url: url(path),
   provider: { "@id": ORG["@id"] },
   areaServed: [{ "@type": "City", name: "Hyderabad" }, { "@type": "Country", name: "India" }],
+  // Every project starts with the paid requirement analysis; the build is quoted after it.
+  offers: { "@type": "Offer", name: DISCOVERY.title, price: 3499, priceCurrency: "INR", url: url("/book") },
 });
 
 export const JsonLd = ({ json }: { json: string }) => (

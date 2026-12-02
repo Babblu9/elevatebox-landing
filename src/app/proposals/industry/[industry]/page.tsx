@@ -27,7 +27,8 @@ export async function generateMetadata({ params }: { params: Promise<{ industry:
     title: { absolute: seoTitle(t) },
     description: d,
     alternates: { canonical: `/proposals/industry/${industrySlug(ind)}` },
-    openGraph: { images: [OG_IMG], title: seoTitle(t), description: d, type: "article" },
+    openGraph: { images: [OG_IMG], title: seoTitle(t), description: d, siteName: "ElevateBox", type: "article" },
+    twitter: { card: "summary_large_image", title: seoTitle(t), description: d, images: [OG_IMG] },
   };
 }
 

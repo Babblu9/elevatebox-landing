@@ -20,7 +20,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: seoTitle(page.title) },
     description: fitDesc(page.description),
     alternates: { canonical: page.path },
-    openGraph: { images: [OG_IMG], title: seoTitle(page.title), description: fitDesc(page.description), url: page.path, type: "website" },
+    openGraph: { images: [OG_IMG], title: seoTitle(page.title), description: fitDesc(page.description), url: page.path, siteName: "ElevateBox", type: "website" },
+    twitter: { card: "summary_large_image", title: seoTitle(page.title), description: fitDesc(page.description), images: [OG_IMG] },
   };
 }
 
