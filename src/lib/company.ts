@@ -2,8 +2,8 @@
 // content.ts and every blog post JSON into the browser bundle.
 export const COMPANY = {
   name: "ElevateBox",
-  legal: "ElevateScale Technologies Pvt Ltd",
-  gstin: "", // shown in the footer once filled in (owner to give the number)
+  legal: "ElevateScale Technologies Private Limited",
+  gstin: "36AAICE5012D1Z3",
   tagline: "Design, engineering, and AI delivery for teams that need to ship.",
   email: "contact@elevatebox.in",
   phone: "+91 79810 32273",

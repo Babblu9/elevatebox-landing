@@ -45,7 +45,7 @@ const VOICE_STATS = [
 
 const STEPS = [
   { t: "Requirement analysis", d: `${DISCOVERY.price}. A call with the people who will build it, and a written quotation and timeline.` },
-  { t: "Design and build", d: "Something you can click every two weeks, and a written update every week." },
+  { t: "Design and build", d: "Something you can click every two weeks, and a written update every week. You pay per two-week release, not a big advance." },
   { t: "Launch and look after it", d: "Monitoring from day one, and the same team on support afterwards." },
 ];
 
@@ -63,6 +63,7 @@ const COMPARE: [string, string, string, string][] = [
   ["Time to start", "Within two weeks", "Months to hire", "Weeks of sales calls"],
   ["Who owns the code", "You, from day one", "+You", "Often handed over at the end"],
   ["Pricing", "Paid analysis, then a written quote", "Salaries, whether busy or not", "A guess that grows"],
+  ["How you pay", "Per two-week release you can use", "Every month, whatever ships", "A big advance before any work"],
   ["Range of skills", "Design, apps, web, cloud, AI", "Whoever you managed to hire", "Depends on the team you get"],
   ["Bug response", "Under 6 hours", "When someone is free", "A ticket queue, often days"],
   ["After launch", "Same team keeps it running", "If they stay", "Often ends at delivery"],
@@ -271,7 +272,7 @@ export default function Home() {
             <Link href="/ai-solutions" className="font-semibold text-navy underline decoration-navy/30 underline-offset-4 hover:decoration-navy">
               AI development company in India
             </Link>
-            . Start with a ₹3,499 requirement analysis, see working releases every two weeks, and own the code. We work
+            . Start with a ₹3,499 requirement analysis, see working releases every two weeks, pay per release, and own the code. We work
             from{" "}
             <Link href="/mobile-app-development-company-hyderabad" className="font-semibold text-navy underline decoration-navy/30 underline-offset-4 hover:decoration-navy">
               Hyderabad
