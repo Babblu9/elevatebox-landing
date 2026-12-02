@@ -19,12 +19,12 @@ const DESC =
 export const metadata: Metadata = {
   metadataBase: new URL("https://elevatebox.in"),
   title: {
-    default: "ElevateBox — Product Engineering, Design & AI Delivery",
+    default: "ElevateBox — App & AI Development Company in India",
     template: "%s | ElevateBox",
   },
   description: DESC,
   openGraph: {
-    title: "ElevateBox — Product Engineering, Design & AI Delivery",
+    title: "ElevateBox — App & AI Development Company in India",
     description: DESC,
     url: "https://elevatebox.in",
     siteName: "ElevateBox",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ElevateBox — Product Engineering, Design & AI Delivery",
+    title: "ElevateBox — App & AI Development Company in India",
     description: DESC,
     images: [OG_IMG],
   },
