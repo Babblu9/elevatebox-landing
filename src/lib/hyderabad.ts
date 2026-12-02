@@ -174,7 +174,7 @@ const PAGES: HydPage[] = [
           { t: "Meet the people who will build it", d: "Confirm the engineers on the sales call work on your project, and that nothing is passed to a subcontractor." },
           { t: "Code and accounts in your name", d: "Repository, cloud and store developer accounts created under your company from day one, written into the contract." },
           { t: "Written scope before any build", d: "Screens, features, integrations and what is out of scope, with a fixed price or a capped estimate." },
-          { t: "Pay against builds, not dates", d: "Milestone payments tied to builds you can install. Be wary of paying most of the money up front." },
+          { t: "Pay against builds, not dates", d: "With us you pay per two-week release, each one a build you can install. Be wary of paying most of the money up front." },
           { t: "A build on your phone every two weeks", d: "TestFlight or Play Store internal testing builds, so you see progress instead of status reports." },
           { t: "Testing on real phones", d: "Ask who tests, and whether they check low-end Android phones and weak networks, not just the latest iPhone." },
           { t: "Support terms in writing", d: "Bug response time, monthly maintenance cost, and who handles OS updates after launch." },

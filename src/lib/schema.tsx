@@ -24,6 +24,7 @@ export const ORG = {
   "@id": url("/#org"),
   name: COMPANY.name,
   legalName: COMPANY.legal,
+  taxID: COMPANY.gstin,
   url: url(),
   logo: url("/logo.svg"),
   image: url(OG_IMG),
