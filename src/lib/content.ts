@@ -2105,7 +2105,7 @@ export const JOBS: Job[] = [
   {
     slug: "ai-engineer",
     title: "AI Engineer",
-    team: "AI",
+    team: "Applied AI",
     location: "Hyderabad / Hybrid",
     type: "Full-time",
     experience: "2-6 years",
