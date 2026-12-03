@@ -580,7 +580,7 @@ export function AuthorBox() {
         <p className="mt-1 text-lg font-semibold text-ink">Sai Charan L</p>
         <p className="text-sm text-ink-3">{`Founder, ${COMPANY.name}`}</p>
         <p className="mt-2 text-sm leading-relaxed text-ink-2">
-          Former Associate Product Manager at Google and developer at Zomato. Studied at IIT Madras.
+          Former Associate Product Manager at Google. Studied at IIT Madras.
         </p>
       </div>
     </aside>

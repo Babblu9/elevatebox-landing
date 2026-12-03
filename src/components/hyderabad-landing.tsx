@@ -113,7 +113,7 @@ export function HyderabadLanding({ page }: { page: HydPage }) {
               ))}
             </dl>
             <p className="mt-6 max-w-2xl text-sm text-white/75">
-              Built by product people from Google, Zomato and Y Combinator-backed startups.
+              Built by product people from Google and Y Combinator-backed startups.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <PillCta href={book ?? page.guide?.call.href} className="justify-between sm:justify-start">{intl ? "Book a call" : page.guide ? page.guide.call.label : "Get a quote"}</PillCta>

@@ -191,7 +191,6 @@ const LinkedInIcon = () => (
 
 const FOUNDER_CREDS = [
   { src: "/assets/creds/google.png", alt: "Google", h: 108, l: "Associate Product Manager" },
-  { src: "/assets/creds/zomato2.png", alt: "Zomato", h: 68, l: "Developer" },
   { src: "/assets/creds/yc.png", alt: "Y Combinator", h: 320, l: "Two YC-funded startups" },
 ];
 
@@ -421,9 +420,9 @@ export default function Home() {
             <div>
               <h2 id="founder" className="max-w-[20ch] text-3xl font-semibold leading-[1.1] lg:text-[44px]">Built by product people, for business owners</h2>
               <p className="mt-5 text-lg leading-relaxed text-ink-2 [&_b]:font-semibold [&_b]:text-ink">
-                Sai Charan L has worked as an Associate Product Manager at <b>Google</b>, a developer at <b>Zomato</b>, at <b>HackerRank</b> and the AI startup <b>SuperU</b>, and as founding engineer at <b>ICOM</b>, alongside two <b>Y Combinator</b>-backed startups. He was selected for the <b>ISB Young Leaders Programme</b>. He grew ElevateBox from a first batch of 600 students into the technology company it is today.
+                Sai Charan L has worked as an Associate Product Manager at <b>Google</b>, at <b>HackerRank</b> and the AI startup <b>SuperU</b>, and as founding engineer at <b>ICOM</b>, alongside two <b>Y Combinator</b>-backed startups. He was selected for the <b>ISB Young Leaders Programme</b>. He grew ElevateBox from a first batch of 600 students into the technology company it is today.
               </p>
-              <ul className="mt-7 grid grid-cols-2 gap-3 lg:grid-cols-4">
+              <ul className="mt-7 grid grid-cols-2 gap-3 lg:grid-cols-3">
                 {FOUNDER_CREDS.map((c) => (
                   <li key={c.alt} className="rounded-2xl border border-line p-4 text-center">
                     <Image src={c.src} alt={c.alt} width={320} height={c.h} className="mx-auto h-[34px] w-[120px] object-contain" />
@@ -745,7 +744,7 @@ export default function Home() {
               , which calls leads in Telugu, Hindi and English.
             </p>
             <p className="mt-4 max-w-4xl leading-relaxed text-ink-3">
-              Our founder has worked at Google, Zomato, HackerRank and two Y Combinator-backed startups. We work from Hyderabad with clients in India, the UAE, the UK, Europe and the US, and
+              Our founder has worked at Google, HackerRank and two Y Combinator-backed startups. We work from Hyderabad with clients in India, the UAE, the UK, Europe and the US, and
               everything we build is handed over so your own team can run it.
             </p>
             <ul className="-mx-5 mt-8 flex gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
