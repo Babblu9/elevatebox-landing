@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { FloatingActions } from "@/components/site";
 import { OG_IMG } from "@/lib/content";
-import { lexend, geistMono } from "@/lib/lexend";
+import { lexend } from "@/lib/lexend";
 import "./globals.css";
 
-// Geist + Geist Mono everywhere (self-hosted by next/font), set up in src/lib/lexend.ts.
+// Lexend everywhere (self-hosted by next/font), set up in src/lib/lexend.ts.
 
 const PIXEL_ID = "1656684676111797";
 const META_PIXEL = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];var go=function(){t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)};b.readyState==='complete'?go():f.addEventListener('load',go)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${PIXEL_ID}');fbq('track','PageView');`;
@@ -45,7 +45,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${lexend.variable} ${geistMono.variable} h-full antialiased`} suppressHydrationWarning /* data-ab set by the /book A/B script */>
+    <html lang="en" className={`${lexend.variable} h-full antialiased`} suppressHydrationWarning /* data-ab set by the /book A/B script */>
       <head>
         {/* Shimmer: each <img> shows a moving placeholder until it loads (see globals.css). */}
         <script dangerouslySetInnerHTML={{ __html: `["load","error"].forEach(function(t){document.addEventListener(t,function(e){if(e.target.tagName==="IMG")e.target.setAttribute("data-loaded","")},true)})` }} />
