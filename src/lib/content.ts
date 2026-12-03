@@ -1969,10 +1969,10 @@ const AI_JOBS: Job[] = [
   },
   {
     slug: "performance-creative-meta-ads",
-    title: "Performance Creative & Meta Ads Specialist",
-    team: "Growth",
-    location: "Hyderabad / Remote", type: "Full-time", experience: "0-3 years", posted: AI_POSTED,
-    pay: "₹30,000 per month",
+    title: "Performance Creative Apprenticeship, Meta Ads",
+    team: "Apprenticeships",
+    location: "Hyderabad / Remote", type: "Apprenticeship", experience: "0-3 years", posted: AI_POSTED,
+    pay: "₹30,000",
     about: "Make AI-assisted ad creatives at scale for our brands, run them on Meta, and keep only what the numbers prove.",
     responsibilities: [
       "Produce 20 or more ad creatives a week per brand with AI tools and good taste",

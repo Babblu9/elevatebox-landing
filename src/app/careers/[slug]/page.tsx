@@ -5,7 +5,7 @@ import { COMPANY, JOBS, JOBS_POSTED, getJob } from "@/lib/content";
 import { JsonLd, ORG, ld } from "@/lib/schema";
 import { pageMeta, withTail } from "@/lib/seo";
 import { Header, Footer } from "@/components/site";
-import { CtaBand, PageHero, Section } from "@/components/blocks";
+import { CtaBand, Section } from "@/components/blocks";
 import { ApplyForm } from "@/components/apply-form";
 
 export const dynamicParams = false;
@@ -55,20 +55,23 @@ export default async function JobPage({
             title: j.title,
             description: [`<p>${j.about}</p>`, "<p>What you will do:</p><ul>", ...j.responsibilities.map((r) => `<li>${r}</li>`), "</ul><p>What we look for:</p><ul>", ...j.requirements.map((r) => `<li>${r}</li>`), "</ul>"].join(""),
             datePosted: j.posted ?? JOBS_POSTED,
-            ...(j.pay ? { baseSalary: { "@type": "MonetaryAmount", currency: "INR", value: { "@type": "QuantitativeValue", value: Number(j.pay.replace(/\D/g, "")), unitText: "MONTH" } } } : {}),
             ...(j.location.includes("Remote") ? { jobLocationType: "TELECOMMUTE", applicantLocationRequirements: { "@type": "Country", name: "India" } } : {}),
-            employmentType: j.type === "Full-time" ? "FULL_TIME" : j.type.toUpperCase().replace(/[^A-Z]+/g, "_"),
+            employmentType: ({ "Full-time": "FULL_TIME", Contract: "CONTRACTOR", Apprenticeship: "OTHER" } as Record<string, string>)[j.type] ?? "OTHER",
             hiringOrganization: { "@type": "Organization", "@id": ORG["@id"], name: COMPANY.name, sameAs: COMPANY.site, logo: ORG.logo },
             jobLocation: { "@type": "Place", address: ORG.address },
             url: `${COMPANY.site}/careers/${j.slug}`,
           })}
         />
-        <PageHero
-          eyebrow={j.team}
-          title={j.title}
-          lead={j.about}
-          crumbs={[{ label: "Careers", href: "/careers" }, { label: j.title }]}
-        />
+        <section className="relative overflow-hidden bg-white">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-40 h-[460px] bg-[radial-gradient(60%_60%_at_40%_30%,#dbe7ff_0%,#f1f5ff_45%,transparent_75%)]" />
+          <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-16 lg:px-8 lg:pt-24">
+            <Link href="/careers" className="font-mono text-[11px] uppercase tracking-wider text-ink/50 hover:text-ink">← Careers / {j.team}</Link>
+            <h1 className="mt-5 max-w-[18ch] text-4xl font-semibold leading-[0.98] tracking-[-0.045em] sm:text-6xl lg:text-7xl">{j.title}</h1>
+            <p className="mt-4 font-mono text-[11px] uppercase tracking-wider text-ink/50">{j.type} · {j.location}{j.pay ? ` · ${j.pay}` : ""}</p>
+            <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-ink-2">{j.about}</p>
+            <a href="#apply" className="mt-8 inline-flex items-center gap-2 bg-ink px-6 py-3.5 font-mono text-xs uppercase tracking-wider text-white">Apply for this role ↗</a>
+          </div>
+        </section>
 
         <Section>
           <div className="grid gap-12 lg:grid-cols-3">
