@@ -6,6 +6,7 @@ import { JsonLd, ORG, ld } from "@/lib/schema";
 import { pageMeta, withTail } from "@/lib/seo";
 import { Header, Footer } from "@/components/site";
 import { CtaBand, PageHero, Section } from "@/components/blocks";
+import { ApplyForm } from "@/components/apply-form";
 
 export const dynamicParams = false;
 
@@ -53,7 +54,9 @@ export default async function JobPage({
             "@type": "JobPosting",
             title: j.title,
             description: [`<p>${j.about}</p>`, "<p>What you will do:</p><ul>", ...j.responsibilities.map((r) => `<li>${r}</li>`), "</ul><p>What we look for:</p><ul>", ...j.requirements.map((r) => `<li>${r}</li>`), "</ul>"].join(""),
-            datePosted: JOBS_POSTED,
+            datePosted: j.posted ?? JOBS_POSTED,
+            ...(j.pay ? { baseSalary: { "@type": "MonetaryAmount", currency: "INR", value: { "@type": "QuantitativeValue", value: Number(j.pay.replace(/\D/g, "")), unitText: "MONTH" } } } : {}),
+            ...(j.location.includes("Remote") ? { jobLocationType: "TELECOMMUTE", applicantLocationRequirements: { "@type": "Country", name: "India" } } : {}),
             employmentType: j.type === "Full-time" ? "FULL_TIME" : j.type.toUpperCase().replace(/[^A-Z]+/g, "_"),
             hiringOrganization: { "@type": "Organization", "@id": ORG["@id"], name: COMPANY.name, sameAs: COMPANY.site, logo: ORG.logo },
             jobLocation: { "@type": "Place", address: ORG.address },
@@ -76,6 +79,7 @@ export default async function JobPage({
                   ["Location", j.location],
                   ["Type", j.type],
                   ["Experience", j.experience],
+                  ...(j.pay ? [["Pay", j.pay]] : []),
                 ].map(([k, v]) => (
                   <div key={k}>
                     <dt className="text-xs uppercase tracking-wide text-ink-muted/70">
@@ -116,27 +120,28 @@ export default async function JobPage({
                 ))}
               </ul>
 
-              <div className="mt-10 rounded-2xl bg-[#E3ECFF] p-7">
-                <h2 className="text-lg font-semibold text-brand">
-                  How to apply
-                </h2>
+              {j.assignment && (
+                <div className="mt-10 rounded-2xl border border-black/10 p-7">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-accent">Assignment · {j.assignment.time}</p>
+                  <h2 className="mt-2 text-2xl font-bold text-brand">Show us, don&apos;t tell us</h2>
+                  <p className="mt-3 leading-relaxed text-ink-muted">{j.assignment.brief}</p>
+                  <ol className="mt-4 list-decimal space-y-2 pl-5 text-ink-muted">
+                    {j.assignment.steps.map((s) => <li key={s} className="leading-relaxed">{s}</li>)}
+                  </ol>
+                  <p className="mt-4 text-sm text-brand"><b>Send us:</b> {j.assignment.deliver}</p>
+                  {j.assignment.link && (
+                    <a href={j.assignment.link} target="_blank" rel="noopener" className="mt-4 inline-block rounded-full border border-brand px-5 py-2.5 text-sm font-semibold text-brand">Open the full assignment brief →</a>
+                  )}
+                </div>
+              )}
+
+              <div id="apply" className="mt-10 rounded-2xl bg-[#E3ECFF] p-7">
+                <h2 className="text-lg font-semibold text-brand">Apply for this role</h2>
                 <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                  Email your CV and anything you have built to{" "}
-                  <a
-                    className="font-semibold text-brand underline"
-                    href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(j.title)}`}
-                  >
-                    {COMPANY.email}
-                  </a>{" "}
-                  with the role title in the subject line. A short note on why
-                  this role specifically helps more than a cover letter.
+                  {j.assignment ? "Finish the assignment first, then send it here with your details." : "Send your details and a link to something you have built."}{" "}
+                  It reaches the hiring team directly on WhatsApp or email. We reply within five working days.
                 </p>
-                <a
-                  href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(`Application: ${j.title}`)}`}
-                  className="mt-5 inline-block rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white"
-                >
-                  Apply for this role
-                </a>
+                <ApplyForm role={j.title} />
               </div>
             </div>
 

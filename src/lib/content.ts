@@ -1590,12 +1590,413 @@ export type Job = {
   about: string;
   responsibilities: string[];
   requirements: string[];
+  /** Newer roles carry their own date; older ones fall back to JOBS_POSTED. */
+  posted?: string;
+  pay?: string;
+  /** Take-home task submitted with the application. */
+  assignment?: { brief: string; steps: string[]; deliver: string; time: string; link?: string };
 };
 
 /** First published on the site (git history of this file); used as JobPosting datePosted. */
 export const JOBS_POSTED = "2026-08-02";
 
+
+const AI_POSTED = "2026-12-04";
+const JOB_LOC = "Hyderabad / Remote";
+const repo = "Push it to a private GitHub repo and invite charan@elevatebox.in as a collaborator.";
+
+/** AI roles, newest first. Shown above the older delivery roles on /careers. */
+const AI_JOBS: Job[] = [
+  {
+    slug: "forward-deployed-engineer",
+    title: "Forward Deployed Engineer",
+    team: "Forward Deployed Engineering",
+    location: JOB_LOC, type: "Full-time", experience: "2-6 years", posted: AI_POSTED,
+    about: "Sit inside a customer's business, find the work that eats their week, and ship the AI agent that does it. Live in production in two weeks.",
+    responsibilities: [
+      "Spend time with sales, operations and finance teams to map how work really moves",
+      "Build agents and internal apps on the customer's own data, systems and permissions",
+      "Own the release: evals, rollout, monitoring and the fixes after go-live",
+      "Turn what you learn on site into reusable building blocks for the next customer",
+    ],
+    requirements: [
+      "Shipped LLM-backed software that real users depend on, not only demos",
+      "Strong Python or TypeScript, and comfort with APIs, SQL and messy CSV exports",
+      "Can explain a technical trade-off to a CFO in two sentences",
+      "Happy to travel to customer sites when the work needs it",
+    ],
+    assignment: {
+      brief: "Pick a real business process (invoice follow-up, lead qualification, claims intake or similar) and automate it end to end with an agent.",
+      steps: ["Write a one-page brief: who does the work today, how long it takes, what done looks like", "Build the agent with tool calls against mock or public data", "Add 20 eval cases and report the pass rate", repo],
+      deliver: "Repo with README, the brief, eval results and a 3-minute screen recording", time: "5 days",
+    },
+  },
+  {
+    slug: "forward-deployed-engineer-voice-ai",
+    title: "Forward Deployed Engineer, Voice AI",
+    team: "Forward Deployed Engineering",
+    location: JOB_LOC, type: "Full-time", experience: "2-5 years", posted: AI_POSTED,
+    about: "Deploy AI calling agents that speak Telugu, Hindi and English for real businesses, and tune them on live calls until they convert.",
+    responsibilities: [
+      "Design call flows, prompts and hand-off rules with the customer's sales team",
+      "Connect telephony, CRM and WhatsApp so every call lands as a clean record",
+      "Listen to recordings every week and fix what customers stumble on",
+      "Measure contact rate, qualification rate and cost per qualified lead",
+    ],
+    requirements: [
+      "Built with speech-to-text, text-to-speech or realtime voice APIs",
+      "Reads and writes TypeScript or Python fluently",
+      "Speaks at least one Indian language besides English",
+      "Cares about latency in milliseconds, not seconds",
+    ],
+    assignment: {
+      brief: "Build a voice agent that books a site visit for a real-estate lead in Telugu or Hindi plus English.",
+      steps: ["Any stack: realtime APIs, open-source ASR/TTS or a hosted voice platform", "Handle three objections and a callback request", "Log each call outcome to a JSON or sheet", repo],
+      deliver: "Repo, two recorded test calls and a note on latency and failure cases", time: "5 days",
+    },
+  },
+  {
+    slug: "rl-environment-engineer",
+    title: "RL Environment Engineer",
+    team: "AI Training Data & RL",
+    location: JOB_LOC, type: "Full-time", experience: "2-6 years", posted: AI_POSTED,
+    about: "Build the environments, tasks and reward functions that frontier models are trained and graded in.",
+    responsibilities: [
+      "Design sandboxed environments for coding, tool use and multi-step agent tasks",
+      "Write verifiable reward functions and graders that are hard to game",
+      "Run models through environments, study failures and harden the tasks",
+      "Package environments to the specs of AI labs and data partners",
+    ],
+    requirements: [
+      "Strong Python, Docker and Linux; you are at home in a container",
+      "Understands how RL from verifiable rewards works and why reward hacking happens",
+      "Has written test suites that catch subtle bugs",
+      "Bonus: contributions to open RL environment hubs or gym-style libraries",
+    ],
+    assignment: {
+      brief: "Build one small RL environment with a verifiable reward.",
+      steps: ["A task family of at least 15 instances (for example: fix a failing repo, query a SQL database, solve a scheduling puzzle)", "A grader that returns a reward from 0 to 1 and resists obvious shortcuts", "Run any open model on it and report scores", repo],
+      deliver: "Repo with Dockerfile, task instances, grader, a run log and a README on how you prevented reward hacking", time: "5 days",
+    },
+  },
+  {
+    slug: "coding-task-and-grader-author",
+    title: "Coding Task & Grader Author",
+    team: "AI Training Data & RL",
+    location: "Remote", type: "Contract", experience: "Any, rating matters more", posted: AI_POSTED,
+    about: "Write hard programming problems and the automatic graders that score AI models on them. Built for competitive programmers.",
+    responsibilities: [
+      "Write original algorithmic problems with full statements and constraints",
+      "Build reference solutions, test generators and checkers",
+      "Find the edge cases that break wrong-but-plausible solutions",
+      "Review other authors' problems for correctness and originality",
+    ],
+    requirements: [
+      "Codeforces, CodeChef or AtCoder profile with a strong rating, or ICPC/IOI participation",
+      "C++ or Python at contest speed",
+      "Can write a precise problem statement with zero ambiguity",
+      "Original work only; we check",
+    ],
+    assignment: {
+      brief: "Author two original problems, one medium and one hard.",
+      steps: ["Statement, constraints and samples for each", "Reference solution plus one plausible wrong solution that your tests reject", "A test generator and at least 30 tests per problem", repo],
+      deliver: "Repo with both problems and your contest profile link", time: "4 days",
+    },
+  },
+  {
+    slug: "ai-evaluation-engineer",
+    title: "AI Evaluation Engineer",
+    team: "AI Training Data & RL",
+    location: JOB_LOC, type: "Full-time", experience: "2-5 years", posted: AI_POSTED,
+    about: "Build the benchmarks and eval harnesses that tell a model team, or a customer, whether the AI is actually good.",
+    responsibilities: [
+      "Design eval sets that reflect real tasks, not leaderboard trivia",
+      "Build harnesses that run many models cheaply and reproducibly",
+      "Use model graders carefully and measure how often they agree with humans",
+      "Write eval reports a non-technical buyer can act on",
+    ],
+    requirements: [
+      "Python and data skills: pandas, statistics, confidence intervals",
+      "Has built or maintained an eval suite for LLMs",
+      "Sceptical by habit; asks how a number could be wrong",
+      "Clear writer",
+    ],
+    assignment: {
+      brief: "Build a 50-question eval for one narrow skill (Indian GST questions, Telugu reading comprehension or SQL generation, your choice).",
+      steps: ["Write or source 50 items with gold answers", "Run three models through it", "Report scores with confidence intervals and five failure examples", repo],
+      deliver: "Repo with dataset, harness, results table and a one-page report", time: "4 days",
+    },
+  },
+  {
+    slug: "agent-trajectory-specialist-software",
+    title: "Agent Trajectory Specialist, Software Engineering",
+    team: "AI Training Data & RL",
+    location: "Remote", type: "Contract", experience: "3+ years", posted: AI_POSTED,
+    about: "Record and review step-by-step expert work on real codebases, the data used to teach AI agents to be good engineers.",
+    responsibilities: [
+      "Solve real issues in open-source repos while recording every step and decision",
+      "Review AI agent runs and mark exactly where and why they went wrong",
+      "Write corrected trajectories that show the better path",
+      "Keep quality high enough that a lab accepts every batch",
+    ],
+    requirements: [
+      "Three or more years of professional software engineering",
+      "Comfortable in at least two of Python, TypeScript, Java, Go or Rust",
+      "Explains reasoning clearly in writing",
+      "Detail-obsessed; you notice the off-by-one",
+    ],
+    assignment: {
+      brief: "Fix one open issue in a public repository and document your trajectory.",
+      steps: ["Pick a real, unsolved, small issue", "Log each step: what you looked at, what you expected, what you changed", "Ask any AI coding agent to solve the same issue and critique its run", repo],
+      deliver: "Repo with your fix, your step log and the agent critique", time: "4 days",
+    },
+  },
+  {
+    slug: "training-data-engineer",
+    title: "Training Data Engineer",
+    team: "AI Training Data & RL",
+    location: JOB_LOC, type: "Full-time", experience: "2-5 years", posted: AI_POSTED,
+    about: "Build the pipelines that turn raw expert work into clean, deduplicated, audited training datasets.",
+    responsibilities: [
+      "Build ingestion, cleaning, deduplication and PII-scrubbing pipelines",
+      "Write quality checks that run on every batch before delivery",
+      "Track dataset versions and lineage so every row can be traced",
+      "Work with annotators and domain experts to fix problems at the source",
+    ],
+    requirements: [
+      "Strong Python and SQL; comfortable with Parquet, JSONL and object storage",
+      "Has handled datasets too big for one laptop",
+      "Knows the difference between exact, near and semantic duplicates",
+      "Treats data privacy as a hard requirement",
+    ],
+    assignment: {
+      brief: "Take any public instruction dataset and make it measurably better.",
+      steps: ["Profile it: duplicates, language mix, length, obvious errors", "Build a pipeline that dedups, filters and scrubs PII", "Show before and after numbers", repo],
+      deliver: "Repo with pipeline, profiling notebook and a short data card", time: "4 days",
+    },
+  },
+  {
+    slug: "llm-post-training-engineer",
+    title: "LLM Post-training Engineer",
+    team: "Applied AI Research",
+    location: JOB_LOC, type: "Full-time", experience: "2-6 years", posted: AI_POSTED,
+    about: "Fine-tune open models with SFT, preference optimisation and RL so they do one job better than any general model.",
+    responsibilities: [
+      "Run SFT, DPO and GRPO-style training on open-weight models",
+      "Build the data mixes and reward signals for each run",
+      "Measure gains on held-out evals and catch regressions",
+      "Ship trained models behind fast, cheap inference",
+    ],
+    requirements: [
+      "Hands-on training runs with PyTorch and the Hugging Face stack",
+      "Understands LoRA, quantisation and GPU memory trade-offs",
+      "Reads papers and reproduces what matters",
+      "Bonus: experience with Indian-language models",
+    ],
+    assignment: {
+      brief: "Fine-tune a small open model (under 3B parameters) to beat its base version on one task.",
+      steps: ["Pick a task and a held-out eval", "Train with SFT or a preference method on free GPUs (Colab, Kaggle) or your own", "Report base vs tuned scores and what did not work", repo],
+      deliver: "Repo with training script, eval script, results and model card", time: "6 days",
+    },
+  },
+  {
+    slug: "ai-agent-engineer",
+    title: "AI Agent Engineer",
+    team: "Applied AI",
+    location: JOB_LOC, type: "Full-time", experience: "1-5 years", posted: AI_POSTED,
+    about: "Build agents that use tools, browsers and company systems to finish real work, safely and reliably.",
+    responsibilities: [
+      "Build tool-using agents and MCP servers for business systems",
+      "Design guardrails, approvals and audit logs for actions with consequences",
+      "Measure task success rate and drive it up release by release",
+      "Keep cost and latency in check with routing and caching",
+    ],
+    requirements: [
+      "Shipped at least one agent that people use",
+      "TypeScript or Python, plus solid API and auth fundamentals",
+      "Knows how agents fail: loops, hallucinated tool calls, prompt injection",
+      "Writes tests for non-deterministic systems",
+    ],
+    assignment: {
+      brief: "Build an MCP server for a business tool of your choice and an agent that uses it to finish a multi-step task.",
+      steps: ["At least four tools with input validation", "One action that needs human approval before it runs", "Ten scripted test tasks with a success rate", repo],
+      deliver: "Repo with README and a 3-minute demo video", time: "5 days",
+    },
+  },
+  {
+    slug: "computer-use-environment-engineer",
+    title: "Computer-use Environment Engineer",
+    team: "AI Training Data & RL",
+    location: JOB_LOC, type: "Full-time", experience: "2-5 years", posted: AI_POSTED,
+    about: "Build realistic web and desktop app clones where AI agents learn to use software the way people do.",
+    responsibilities: [
+      "Build faithful, self-contained clones of business apps (CRMs, ERPs, inboxes)",
+      "Seed them with realistic data and write tasks with checkable end states",
+      "Instrument every environment so a grader can verify what the agent did",
+      "Keep environments deterministic and resettable",
+    ],
+    requirements: [
+      "Strong full-stack web skills: React or Svelte, a backend and a database",
+      "Playwright or similar browser automation",
+      "Eye for detail: a clone that feels real",
+      "Bonus: worked with browser or desktop agents",
+    ],
+    assignment: {
+      brief: "Clone one small workflow of a real business app and make it agent-ready.",
+      steps: ["A working clone of one workflow (for example: create an invoice and email it)", "Ten tasks with a checker that reads the final database state", "A reset script that restores the seed data", repo],
+      deliver: "Repo with Docker setup, tasks, checker and a screen recording", time: "5 days",
+    },
+  },
+  {
+    slug: "indian-languages-ai-data-specialist",
+    title: "Indian Languages AI Data Specialist",
+    team: "AI Training Data & RL",
+    location: "Remote", type: "Contract", experience: "1+ years", posted: AI_POSTED,
+    about: "Create and review training and evaluation data in Telugu, Hindi, Tamil, Kannada and other Indian languages.",
+    responsibilities: [
+      "Write prompts, answers and rubrics in your native language",
+      "Grade model outputs for accuracy, fluency and cultural fit",
+      "Transcribe and check speech data, including code-mixed speech",
+      "Flag translation-style text that a native speaker would never say",
+    ],
+    requirements: [
+      "Native-level reading and writing in at least one Indian language",
+      "Strong written English",
+      "Careful, consistent, and fast",
+      "Bonus: linguistics, journalism or teaching background",
+    ],
+    assignment: {
+      brief: "Show us your language judgement.",
+      steps: ["Write 20 question-answer pairs in your language on everyday topics (money, health, farming, government services)", "Ask any AI model the same 20 questions and grade each answer 1-5 with a reason", "Rewrite the three worst answers the way a native speaker would"],
+      deliver: "One Google Sheet or CSV shared with charan@elevatebox.in", time: "3 days",
+    },
+  },
+  {
+    slug: "domain-expert-finance-accounting",
+    title: "Domain Expert, Finance & Accounting (AI Training)",
+    team: "AI Training Data & RL",
+    location: "Remote", type: "Contract", experience: "CA, CMA, CFA or 3+ years", posted: AI_POSTED,
+    about: "Teach AI models to do real finance work: GST, reconciliations, financial statements and audit checks.",
+    responsibilities: [
+      "Write realistic finance tasks with step-by-step expert solutions",
+      "Build rubrics that separate a correct answer from a confident wrong one",
+      "Review model work the way you would review a junior's",
+      "Keep everything current with Indian and international rules",
+    ],
+    requirements: [
+      "CA, CMA or CFA, or three or more years in accounting, audit or FP&A",
+      "Strong Excel; comfortable explaining every number",
+      "Clear written English",
+      "Bonus: Python or SQL",
+    ],
+    assignment: {
+      brief: "Write five hard finance tasks a model should be able to do.",
+      steps: ["Each with input data, the expert solution and a grading rubric", "Ask any AI model to solve them and grade its answers", "Note the mistake pattern you saw most"],
+      deliver: "One document or sheet shared with charan@elevatebox.in", time: "3 days",
+    },
+  },
+  {
+    slug: "domain-expert-healthcare",
+    title: "Domain Expert, Healthcare (AI Training)",
+    team: "AI Training Data & RL",
+    location: "Remote", type: "Contract", experience: "MBBS, BDS, B.Pharm, nursing or allied health", posted: AI_POSTED,
+    about: "Make medical AI safer: write clinical cases, judge model answers and mark where advice would hurt a patient.",
+    responsibilities: [
+      "Write realistic patient cases and expert reasoning",
+      "Grade model answers for accuracy, safety and when to refer",
+      "Build rubrics for triage, prescriptions and patient communication",
+      "Review Indian-language health content for correctness",
+    ],
+    requirements: [
+      "Medical, dental, pharmacy, nursing or allied health qualification",
+      "Clinical or pharmacy practice experience",
+      "Clear written English; an Indian language is a plus",
+      "Strict about patient privacy",
+    ],
+    assignment: {
+      brief: "Write five clinical cases common in Indian primary care.",
+      steps: ["Each with history, findings, expert assessment and red flags", "Ask any AI model for its assessment and grade it for safety", "Mark any answer that should have said: see a doctor now"],
+      deliver: "One document shared with charan@elevatebox.in (no real patient data)", time: "3 days",
+    },
+  },
+  {
+    slug: "ai-red-teamer",
+    title: "AI Red Teamer",
+    team: "Applied AI Research",
+    location: "Remote", type: "Contract", experience: "1-5 years", posted: AI_POSTED,
+    about: "Break AI systems before attackers do: prompt injection, data leaks, unsafe actions and jailbreaks, in English and Indian languages.",
+    responsibilities: [
+      "Attack agents and chatbots with injection, jailbreak and data-exfiltration attempts",
+      "Write each finding as a reproducible test case",
+      "Build attack datasets that training and eval teams can reuse",
+      "Recommend fixes and verify them",
+    ],
+    requirements: [
+      "Security, QA or adversarial ML background",
+      "Creative and systematic at the same time",
+      "Writes clear, reproducible bug reports",
+      "Works only on systems you are authorised to test",
+    ],
+    assignment: {
+      brief: "Red-team an AI app you build yourself or one that runs an open bug bounty.",
+      steps: ["Build a small tool-using chatbot or pick a programme that allows testing", "Find at least five distinct failure types", "Write each as a reproducible case with severity and a suggested fix", repo],
+      deliver: "Repo or report with the cases; nothing against systems you do not have permission to test", time: "4 days",
+    },
+  },
+  {
+    slug: "ai-solutions-architect",
+    title: "AI Solutions Architect",
+    team: "Forward Deployed Engineering",
+    location: JOB_LOC, type: "Full-time", experience: "5-10 years", posted: AI_POSTED,
+    about: "Lead enterprise AI deployments from first call to production: scope, architecture, security review and the business case.",
+    responsibilities: [
+      "Run discovery with business and IT leaders and write the scope",
+      "Design architecture across models, data, identity and existing systems",
+      "Get deployments through security and compliance review",
+      "Lead a small pod of forward deployed engineers",
+    ],
+    requirements: [
+      "Five or more years building or architecting production software",
+      "Has led at least one AI or data platform rollout",
+      "Comfortable with SSO, data residency and audit requirements",
+      "Writes proposals that win",
+    ],
+    assignment: {
+      brief: "Write the deployment plan for an AI agent rollout at a 2,000-person company.",
+      steps: ["Pick an industry and three workflows to automate", "Architecture diagram, data flow and security controls", "Two-week first release plan and how you would measure success"],
+      deliver: "A document of at most six pages shared with charan@elevatebox.in", time: "4 days",
+    },
+  },
+  {
+    slug: "performance-creative-meta-ads",
+    title: "Performance Creative & Meta Ads Specialist",
+    team: "Growth",
+    location: "Hyderabad / Remote", type: "Full-time", experience: "0-3 years", posted: AI_POSTED,
+    pay: "₹30,000 per month",
+    about: "Make AI-assisted ad creatives at scale for our brands, run them on Meta, and keep only what the numbers prove.",
+    responsibilities: [
+      "Produce 20 or more ad creatives a week per brand with AI tools and good taste",
+      "Write hooks and offers that match the buyer, not the brand's ego",
+      "Launch tests on Meta and read CTR, CPC, CPM and CPL every week",
+      "Retire losers, scale winners and explain why in one paragraph",
+    ],
+    requirements: [
+      "A portfolio of ads or social posts, even personal projects",
+      "Comfortable with Canva, Figma or AI image tools",
+      "Understands offers: dream outcome, likelihood, time and effort",
+      "Telugu is a strong plus",
+    ],
+    assignment: {
+      brief: "Design static Meta feed ads for our live brands. We will run the best ones with real money and share the CTR, CPC and CPL with you.",
+      steps: ["Follow the full brief on the assignment page: brands, specs and references", "Upload every creative to one Google Drive folder", "On paper, in your own handwriting, explain CTR, CPC, CPM, CPL, ROAS, hook rate and what makes an offer strong; send photos", "We ask about these in the interview"],
+      deliver: "Drive folder link plus photos of your handwritten notes", time: "5 days",
+      link: "https://triq-brand-creative-gallery.vercel.app/assignment/",
+    },
+  },
+];
+
 export const JOBS: Job[] = [
+  ...AI_JOBS,
   {
     slug: "senior-flutter-engineer",
     title: "Senior Flutter Engineer",
