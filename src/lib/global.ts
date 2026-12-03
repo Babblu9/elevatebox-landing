@@ -311,7 +311,7 @@ function build(s: Service, c: Country): HydPage {
       points: [
         { t: "Your working hours covered", d: c.tz },
         { t: `${c.lawShort} built in`, d: `We design for ${c.law}, and host in ${c.hosting}.` },
-        { t: "380+ apps shipped", d: "Engineers from Google, Zomato, HackerRank and two Y Combinator-backed startups. The team that quotes it builds it." },
+        { t: "380+ apps shipped", d: "Engineers from Google, HackerRank and two Y Combinator-backed startups. The team that quotes it builds it." },
         { t: "Code in your name", d: "Repository, cloud and store accounts are yours from day one. Nothing is held back when the work ends." },
       ],
     },

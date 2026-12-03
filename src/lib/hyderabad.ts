@@ -86,7 +86,7 @@ const AI_ITEMS = [
 
 const WHY = [
   { t: "380+ apps shipped", d: "Across healthcare, commerce, education and AI. The team that quotes it is the team that builds it." },
-  { t: "Engineers from top teams", d: "Product people from Google, Zomato, HackerRank and two Y Combinator-backed startups." },
+  { t: "Engineers from top teams", d: "Product people from Google, HackerRank and two Y Combinator-backed startups." },
   { t: "Bugs answered in under 6 hours", d: "One team from the first call to support, with crash reporting wired in before launch." },
   { t: "Code in your name", d: "Repository, cloud and App Store and Play Store accounts are yours from day one." },
 ];
@@ -245,7 +245,7 @@ const PAGES: HydPage[] = [
       points: [
         { t: "Start in days, not months", d: "Skip the hiring cycle. Developers join within days of the requirement call." },
         { t: "Backed by a full team", d: "Your developer has designers, testers and senior engineers behind them, not just a CV." },
-        { t: "Engineers from top teams", d: "Product people from Google, Zomato, HackerRank and two Y Combinator-backed startups." },
+        { t: "Engineers from top teams", d: "Product people from Google, HackerRank and two Y Combinator-backed startups." },
         { t: "Your code, your accounts", d: "They work in your repository and tools. Nothing is held back when the engagement ends." },
       ],
     },
@@ -716,7 +716,7 @@ const PAGES: HydPage[] = [
       points: [
         { t: "We run AI in production ourselves", d: "Roopa by ElevateBox makes AI phone calls in Telugu, Hindi and English for real businesses every day." },
         { t: "Measured before launch", d: "We build a test set from your real examples first, so accuracy is a number, not a feeling." },
-        { t: "Engineers from top teams", d: "Product people from Google, Zomato, HackerRank and two Y Combinator-backed startups." },
+        { t: "Engineers from top teams", d: "Product people from Google, HackerRank and two Y Combinator-backed startups." },
         { t: "Your data stays yours", d: "Code, data and model accounts are created in your name, and nothing is used to train someone else's model." },
       ],
     },

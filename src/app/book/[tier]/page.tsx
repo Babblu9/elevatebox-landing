@@ -99,7 +99,7 @@ export default async function ConsultPage({ params }: { params: Promise<{ tier: 
       <JsonLd json={ld(service(c.title, c.lead, path), breadcrumb([{ name: "Book a call", path: "/book" }, { name: c.title, path }]))} />
 
       <div className="bg-[#0b1a3c] px-4 py-2.5 text-center text-xs font-semibold text-white sm:text-sm">
-        ElevateBox, Hyderabad: <span className="text-[#f8e71c]">built by product people from Google, Zomato and Y Combinator-backed startups</span>
+        ElevateBox, Hyderabad: <span className="text-[#f8e71c]">built by product people from Google and Y Combinator-backed startups</span>
       </div>
 
       <main className="flex-1 pb-24 text-[#262626] lg:pb-0">
