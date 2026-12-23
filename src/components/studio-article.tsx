@@ -16,12 +16,15 @@ type Crumb = { name: string; path: string };
 export function studioMetadata(p: CmsPost | CmsPage, path: string): Metadata {
   const image = p.ogImageUrl ?? p.imageUrl ?? OG_IMG;
   const page = "id" in p ? p : null;
+  // A post from Roopa's blog admin keeps the Meta Title the SEO person typed, word for word.
+  const title = p.metaTitle ?? seoTitle(p.title);
   return {
-    title: { absolute: seoTitle(p.title) },
+    title: { absolute: title },
     description: fitDesc(p.description),
+    keywords: p.keywords?.length ? p.keywords : undefined,
     alternates: { canonical: path },
-    openGraph: { images: [image], title: seoTitle(p.title), description: fitDesc(p.description), url: path, siteName: "ElevateBox", type: "article", publishedTime: p.publishedAt ?? undefined, modifiedTime: p.updatedAt ?? undefined },
-    twitter: { card: "summary_large_image", title: seoTitle(p.title), description: fitDesc(p.description), images: [image] },
+    openGraph: { images: [image], title, description: fitDesc(p.description), url: path, siteName: "ElevateBox", type: "article", publishedTime: p.publishedAt ?? undefined, modifiedTime: p.updatedAt ?? undefined },
+    twitter: { card: "summary_large_image", title, description: fitDesc(p.description), images: [image] },
     robots: page?.noindex ? { index: false, follow: false } : undefined,
     other: page ? { "studio-page": page.id } : undefined,
   };
