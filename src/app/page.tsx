@@ -329,8 +329,13 @@ export default function Home() {
                   <span aria-hidden="true" className="size-2 animate-pulse rounded-full bg-[#ffb020]" />
                   {`Our flagship · Roopa by ${COMPANY.name}`}
                 </p>
-                <h2 id="voice" className="mt-6 text-4xl font-semibold leading-[1.04] text-white sm:text-6xl">
-                  <span className="text-gradient">AI telecalling software</span> that calls in Telugu, Hindi and English
+                {/* Two lines from tablet up: the h2 breaks out to the full column and the size follows the width. */}
+                <h2
+                  id="voice"
+                  className="mt-6 text-[1.6rem] font-semibold leading-[1.12] text-white sm:relative sm:left-1/2 sm:w-[min(1216px,100vw-32px)] sm:-translate-x-1/2 sm:text-[clamp(1.6rem,4.1vw,3.25rem)]"
+                >
+                  <span className="text-gradient block">AI telecalling software</span>
+                  <span className="block sm:whitespace-nowrap">that calls in Telugu, Hindi and English</span>
                 </h2>
                 <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
                   Looking for the best AI voice agent in India for your business? Roopa is an AI phone employee. Describe the job in plain words; it calls every new lead within
