@@ -122,17 +122,36 @@ const FAN = [
   { src: "/assets/fan-autopilot-app.webp", cls: "right-0 rotate-[14deg] translate-y-[60px]" },
 ];
 
-// Client logos for the marquee row: [file in /assets/clients, name, height at 320 wide].
-const CLIENT_LOGOS: [string, string, number][] = [
-  ["hi-trh360", "TRH360", 88], ["sumantv", "Suman TV", 318], ["oneasy", "OnEasy", 93], ["n-8meds", "8Meds", 112],
-  ["n-triq1", "TriQ Pharma", 152], ["vamshi", "Vamshi Farms", 320], ["haritha", "Haritha Wellness", 162],
+// Client logos for the two marquee rows: [file in /assets/clients, name, height at 320 wide].
+const CLIENT_ROWS: [string, string, number][][] = [
+  [
+    ["hi-trh360", "TRH360", 88], ["mahasiddhi", "Mahasiddhi", 268], ["sumantv", "Suman TV", 318], ["caredesk", "CareDesk", 81],
+    ["oneasy", "OnEasy", 93], ["mahamentor", "MahaMentor", 92], ["n-8meds", "8Meds", 112], ["medibag", "MediBag", 75],
+    ["blacknbold", "Black N Bold Media", 78], ["n-triq1", "TriQ Pharma", 152], ["wisda", "Wisda Energy", 325],
+    ["vamshi", "Vamshi Farms", 320], ["skillhouse", "The Skill House", 65],
+  ],
+  [
+    ["haritha", "Haritha Wellness", 162], ["soilfirst", "SoilFirst", 321], ["beingwise", "BeingWise", 320],
+    ["gnk", "GNK Educational Institute", 320], ["spin100", "Spin 100", 82], ["iiat", "IIAT", 137], ["fortuneit", "Fortune IT", 75],
+    ["nscfarms", "NSC Farms", 170], ["clinicalnote", "Clinical Note AI", 54], ["penheal", "Penheal", 338], ["jalsetu", "JalSetu", 320],
+    ["travelconnect", "TravelConnect", 320], ["monsoon", "Monsoon", 247], ["happyfeet", "Happy Feet School", 276],
+  ],
+];
+
+// Partner-enabled brands: work we deliver as the tech partner of an agency. Named under that label, apart from direct clients.
+const PARTNER_BRANDS = [
+  "Ramky", "ASBL", "Vasavi Group", "Aparna", "NSL Infratech", "Tridasa", "SS Builders", "My Land Constructions", "Jain Constructions",
+  "Zenway Spaces", "Brick Fields", "Urvi.Pro", "Indraprastha", "Amaya", "Ankura Hospital", "SIMS Hospitals",
+  "Malla Reddy Narayana Hospital", "Malabar Gold & Diamonds", "Oprea Diamonds", "SBI", "LIC", "TGREDCO", "Sreenidhi Educational Group",
+  "Arca", "Siddhartha Public School", "St. Peter's High School", "Saankhya", "Nutri Viva", "RL Tours and Travels",
 ];
 
 /** One row of logo tiles, the list twice so the loop is seamless. Pauses on hover; still under reduced motion. */
-function LogoRow({ logos, className = "" }: { logos: [string, string, number][]; className?: string }) {
+function LogoRow({ logos, reverse, className = "" }: { logos: [string, string, number][]; reverse?: boolean; className?: string }) {
   return (
-    <div className={`mq ${className}`}>
-      <ul className="mq-t">
+    <div className={`mq ${reverse ? "mq-rev" : ""} ${className}`}>
+      {/* Same speed whatever the number of logos. */}
+      <ul className="mq-t" style={{ animationDuration: `${logos.length * 7}s` }}>
         {[0, 1].flatMap((n) =>
           logos.map(([src, alt, h]) => (
             <li key={`${src}-${n}`} aria-hidden={n > 0 || undefined} className="grid h-[76px] w-[150px] shrink-0 place-items-center rounded-2xl border border-line bg-white px-[22px] py-3.5 lg:h-24 lg:w-[200px]">
@@ -280,12 +299,13 @@ export default function Home() {
           </p>
         </section>
 
-        {/* ── Clients: one moving logo row ── */}
+        {/* ── Clients: two logo rows moving opposite ways ── */}
         <section aria-labelledby="clients" className="bg-white py-16 lg:pb-[88px] lg:pt-20">
           <div className={COL}>
             <h2 id="clients" className="max-w-[20ch] text-3xl font-semibold leading-[1.1] lg:text-[44px]">Trusted by hospitals, brands and MSMEs</h2>
             <p className="mt-3.5 max-w-[42em] text-lg leading-relaxed text-ink-2">175+ organisations across healthcare, commerce, media, real estate and public life.</p>
-            <LogoRow logos={CLIENT_LOGOS} className="mt-10" />
+            <LogoRow logos={CLIENT_ROWS[0]} className="mt-10" />
+            <LogoRow logos={CLIENT_ROWS[1]} className="mt-4" reverse />
             {/* Credentials and clients, scrolling. Text, not logos. */}
             <div className="mq mt-8 border-t border-line pt-6">
               <ul className="marquee flex w-max items-center gap-12" aria-label="Clients and credentials">
@@ -298,6 +318,9 @@ export default function Home() {
                 )}
               </ul>
             </div>
+            <p className="mt-6 max-w-[70em] text-sm leading-relaxed text-ink-3">
+              <span className="font-semibold text-ink-2">Partner-enabled, delivered as tech partner to our agency partner:</span> {PARTNER_BRANDS.join(", ")}.
+            </p>
           </div>
         </section>
 
