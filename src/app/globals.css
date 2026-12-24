@@ -219,9 +219,6 @@ details[open] > summary .chev {
   width: max-content;
   animation: mq 40s linear infinite;
 }
-.mq-rev .mq-t {
-  animation-direction: reverse;
-}
 .mq:hover .mq-t {
   animation-play-state: paused;
 }

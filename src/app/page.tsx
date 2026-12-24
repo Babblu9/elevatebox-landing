@@ -122,16 +122,16 @@ const FAN = [
   { src: "/assets/fan-autopilot-app.webp", cls: "right-0 rotate-[14deg] translate-y-[60px]" },
 ];
 
-// Client logos for the two marquee rows: [file in /assets/clients, name, height at 320 wide].
-const CLIENT_ROWS: [string, string, number][][] = [
-  [["hi-cont2", "Continental Hospitals", 186], ["hi-medicover", "Medicover Hospitals", 200], ["hi-trh360", "TRH360", 88], ["joy", "Joy Hospitals", 178], ["bajaj", "Bajaj Electronics", 183], ["sumantv", "Suman TV", 318]],
-  [["hi-mokobara", "Mokobara", 57], ["oneasy", "OnEasy", 93], ["n-8meds", "8Meds", 112], ["n-triq1", "TriQ Pharma", 152], ["vamshi", "Vamshi Farms", 320], ["haritha", "Haritha Wellness", 162]],
+// Client logos for the marquee row: [file in /assets/clients, name, height at 320 wide].
+const CLIENT_LOGOS: [string, string, number][] = [
+  ["hi-trh360", "TRH360", 88], ["sumantv", "Suman TV", 318], ["oneasy", "OnEasy", 93], ["n-8meds", "8Meds", 112],
+  ["n-triq1", "TriQ Pharma", 152], ["vamshi", "Vamshi Farms", 320], ["haritha", "Haritha Wellness", 162],
 ];
 
 /** One row of logo tiles, the list twice so the loop is seamless. Pauses on hover; still under reduced motion. */
-function LogoRow({ logos, reverse, className = "" }: { logos: [string, string, number][]; reverse?: boolean; className?: string }) {
+function LogoRow({ logos, className = "" }: { logos: [string, string, number][]; className?: string }) {
   return (
-    <div className={`mq ${reverse ? "mq-rev" : ""} ${className}`}>
+    <div className={`mq ${className}`}>
       <ul className="mq-t">
         {[0, 1].flatMap((n) =>
           logos.map(([src, alt, h]) => (
@@ -280,13 +280,12 @@ export default function Home() {
           </p>
         </section>
 
-        {/* ── Clients: two logo rows moving opposite ways ── */}
+        {/* ── Clients: one moving logo row ── */}
         <section aria-labelledby="clients" className="bg-white py-16 lg:pb-[88px] lg:pt-20">
           <div className={COL}>
             <h2 id="clients" className="max-w-[20ch] text-3xl font-semibold leading-[1.1] lg:text-[44px]">Trusted by hospitals, brands and MSMEs</h2>
             <p className="mt-3.5 max-w-[42em] text-lg leading-relaxed text-ink-2">175+ organisations across healthcare, commerce, media, real estate and public life.</p>
-            <LogoRow logos={CLIENT_ROWS[0]} className="mt-10" />
-            <LogoRow logos={CLIENT_ROWS[1]} className="mt-4" reverse />
+            <LogoRow logos={CLIENT_LOGOS} className="mt-10" />
             {/* Credentials and clients, scrolling. Text, not logos. */}
             <div className="mq mt-8 border-t border-line pt-6">
               <ul className="marquee flex w-max items-center gap-12" aria-label="Clients and credentials">
