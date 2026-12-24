@@ -246,8 +246,14 @@ export function RichHero({
 
 // Client logos: [file in /assets/clients, name, height at 320 wide]. Same list as the home page.
 const LOGOS: [string, string, number][] = [
-  ["hi-trh360", "TRH360", 88], ["sumantv", "Suman TV", 318], ["oneasy", "OnEasy", 93], ["n-8meds", "8Meds", 112],
-  ["n-triq1", "TriQ Pharma", 152], ["vamshi", "Vamshi Farms", 320], ["haritha", "Haritha Wellness", 162],
+  ["hi-trh360", "TRH360", 88], ["mahasiddhi", "Mahasiddhi", 268], ["sumantv", "Suman TV", 318], ["caredesk", "CareDesk", 81],
+  ["oneasy", "OnEasy", 93], ["mahamentor", "MahaMentor", 92], ["n-8meds", "8Meds", 112], ["medibag", "MediBag", 75],
+  ["blacknbold", "Black N Bold Media", 78], ["n-triq1", "TriQ Pharma", 152], ["wisda", "Wisda Energy", 325],
+  ["vamshi", "Vamshi Farms", 320], ["skillhouse", "The Skill House", 65], ["haritha", "Haritha Wellness", 162],
+  ["soilfirst", "SoilFirst", 321], ["beingwise", "BeingWise", 320], ["gnk", "GNK Educational Institute", 320],
+  ["spin100", "Spin 100", 82], ["iiat", "IIAT", 137], ["fortuneit", "Fortune IT", 75], ["nscfarms", "NSC Farms", 170],
+  ["clinicalnote", "Clinical Note AI", 54], ["penheal", "Penheal", 338], ["jalsetu", "JalSetu", 320],
+  ["travelconnect", "TravelConnect", 320], ["monsoon", "Monsoon", 247], ["happyfeet", "Happy Feet School", 276],
 ];
 
 /** Client logos scrolling, then the company numbers in a deep-navy box. */
@@ -257,7 +263,7 @@ export function TrustStrip() {
       <div className={COL}>
         <p className="text-center text-sm font-semibold text-ink-3">Trusted by hospitals, brands and MSMEs</p>
         <div className="mq mt-5">
-          <ul className="mq-t">
+          <ul className="mq-t" style={{ animationDuration: `${LOGOS.length * 7}s` }}>
             {[0, 1].flatMap((n) =>
               LOGOS.map(([src, alt, h]) => (
                 <li key={`${src}-${n}`} aria-hidden={n > 0 || undefined} className="grid h-[68px] w-[140px] shrink-0 place-items-center rounded-2xl border border-line bg-white px-5 py-3 lg:h-20 lg:w-[170px]">
