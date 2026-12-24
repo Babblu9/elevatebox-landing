@@ -246,9 +246,8 @@ export function RichHero({
 
 // Client logos: [file in /assets/clients, name, height at 320 wide]. Same list as the home page.
 const LOGOS: [string, string, number][] = [
-  ["hi-cont2", "Continental Hospitals", 186], ["hi-medicover", "Medicover Hospitals", 200], ["hi-trh360", "TRH360", 88], ["joy", "Joy Hospitals", 178],
-  ["bajaj", "Bajaj Electronics", 183], ["sumantv", "Suman TV", 318], ["hi-mokobara", "Mokobara", 57], ["oneasy", "OnEasy", 93],
-  ["n-8meds", "8Meds", 112], ["n-triq1", "TriQ Pharma", 152], ["vamshi", "Vamshi Farms", 320], ["haritha", "Haritha Wellness", 162],
+  ["hi-trh360", "TRH360", 88], ["sumantv", "Suman TV", 318], ["oneasy", "OnEasy", 93], ["n-8meds", "8Meds", 112],
+  ["n-triq1", "TriQ Pharma", 152], ["vamshi", "Vamshi Farms", 320], ["haritha", "Haritha Wellness", 162],
 ];
 
 /** Client logos scrolling, then the company numbers in a deep-navy box. */
